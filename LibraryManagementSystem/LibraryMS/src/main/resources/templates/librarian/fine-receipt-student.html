@@ -27,10 +27,15 @@
         .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem; }
         .signature-box { border-top: 1px solid #111827; padding-top: 0.35rem; font-size: 0.85rem; color: #374151; }
         .receipt-footer { margin-top: 1rem; font-size: 0.8rem; color: #6b7280; border-top: 1px dashed #cbd5e1; padding-top: 0.7rem; }
-        .actions { margin-top: 0.9rem; display: flex; gap: 0.5rem; }
+        .actions { margin-top: 0.9rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
         .btn { text-decoration: none; border: 1px solid #d1d5db; padding: 0.5rem 0.8rem; border-radius: 6px; color: #111827; background: #fff; }
         .btn-primary { background: #111827; color: #fff; border-color: #111827; }
+        #backToTop { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: max(1rem, env(safe-area-inset-bottom, 0px)); z-index: 1200; width: 48px; height: 48px; border: 1px solid #dbe2ea; border-radius: 999px; background: linear-gradient(160deg, #5eb3f6, #3d9ae8); color: #fff; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18); display: grid; place-items: center; cursor: pointer; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px) scale(0.96); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
+        #backToTop.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+        #backToTop svg { width: 22px; height: 22px; display: block; }
+        @media (max-width: 768px) { #backToTop { width: 44px; height: 44px; } }
         @media print {
+            #backToTop { display: none !important; }
             body { background: #fff; }
             @page { size: A4 portrait; margin: 8mm; }
             .receipt-wrap {
@@ -136,5 +141,6 @@
         <a class="btn" th:href="@{/librarian/fines(filter='unpaid')}">Back to fines</a>
     </div>
 </main>
+<script th:src="@{/js/back-to-top.js}"></script>
 </body>
 </html>

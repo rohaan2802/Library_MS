@@ -13,38 +13,39 @@ This project is built with:
 
 ---
 
-## Live Demo
+## Hosting (Alwaysdata)
 
-Open the deployed application here: [LibraryMS Live Demo](https://libraryms-0899b.containers.snapdeploy.app)
+Database and deployment target: **Alwaysdata** (MariaDB/MySQL).
 
-LibraryMS is deployed as a production-style Spring Boot application with an Aiven MySQL database. Explore the responsive Admin, Librarian, and Student portals.
+Recommended Alwaysdata database name: `rohaan2802_libraryms`  
+Import dump (from Desktop): `libraryms-alwaysdata.sql` (full dump of production DB `defaultdb`).
 
-## Demo Screenshots
+### Production environment variables
 
-Original Admin, Librarian, and Student dashboard screenshots will be added here from the authenticated live application.
-
-## Production deployment variables
-
-For SnapDeploy with the Aiven MySQL database, configure the given below environment variables:
+Point the Spring Boot app at Alwaysdata MySQL (do not commit real passwords):
 
 ```text
-SPRING_DATASOURCE_URL=jdbc:mysql://<aiven-host>:<aiven-port>/<database>?sslMode=REQUIRED&serverTimezone=UTC&characterEncoding=utf8
-SPRING_DATASOURCE_USERNAME=avnadmin
-SPRING_DATASOURCE_PASSWORD=<set-in-SnapDeploy-secret>
+SPRING_DATASOURCE_URL=jdbc:mysql://mysql-rohaan2802.alwaysdata.net:3306/rohaan2802_libraryms?serverTimezone=UTC&characterEncoding=utf8
+SPRING_DATASOURCE_USERNAME=rohaan2802
+SPRING_DATASOURCE_PASSWORD=<alwaysdata-db-password>
 SPRING_PROFILES_ACTIVE=cloud
 SERVER_PORT=8080
 APP_BROWSER_OPEN_ON_START=false
-APP_DEMO_SEED=true
 COOKIE_SECURE=true
 THYMELEAF_CACHE=true
 HIKARI_MAX_POOL=2
 TOMCAT_MAX_THREADS=20
 APP_UPLOAD_DIR=/app/uploads/profile-pictures
 APP_BACKUP_DIR=/app/backup
-CACHEBUST=<change-for-a-fresh-build>
 ```
 
-Never commit database passwords or encryption secrets to the repository. The live host uses Aiven for database backups; SQL backup/restore commands require MySQL client tools on a local PC.
+Note: Alwaysdata Free is PHP-oriented. Host the **MySQL data** on Alwaysdata; run the Spring Boot JAR on a Java-capable host (or Alwaysdata “User program” if your plan allows) with the JDBC URL above.
+
+Never commit database passwords or encryption secrets to the repository.
+
+## Demo Screenshots
+
+Original Admin, Librarian, and Student dashboard screenshots will be added here from the authenticated live application.
 ## Quick Overview
 
 ### Project Description
@@ -61,7 +62,7 @@ LibraryMS is a multi-role web application that handles the full library lifecycl
 3. Start the app:
 
 ```powershell
-cd C:\Users\CodeTech\Downloads\LibraryManagementSystem\LibraryMS
+cd LibraryManagementSystem\LibraryMS
 mvn spring-boot:run
 ```
 
@@ -220,7 +221,7 @@ This application covers the complete borrowing lifecycle:
 3. Start application:
 
 ```powershell
-cd C:\Users\CodeTech\Downloads\LibraryManagementSystem\LibraryMS
+cd LibraryManagementSystem\LibraryMS
 mvn spring-boot:run
 ```
 

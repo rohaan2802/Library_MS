@@ -6,9 +6,8 @@ RUN mvn -q -DskipTests package
 
 FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
-# Cache-buster: this RUN consumes the ARG, so changing CACHEBUST invalidates ALL
-# subsequent layers (ENV, COPY, ENTRYPOINT). Required because SnapDeploy "retry"
-# reuses Docker build cache and won't rebuild otherwise.
+# Cache-buster: changing CACHEBUST invalidates subsequent layers on hosts that
+# reuse Docker build cache across redeploys.
 ARG CACHEBUST=metaspace-fix-v2
 RUN echo "cachebust:${CACHEBUST}" > /tmp/cachebust \
     && rm -f /tmp/cachebust \

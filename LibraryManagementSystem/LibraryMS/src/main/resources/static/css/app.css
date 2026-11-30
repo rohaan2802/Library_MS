@@ -1660,3 +1660,62 @@ button, .btn, input, select, textarea { max-width: 100%; }
   .card, .card-elevated, .panel { min-width: 0; }
   h1 { font-size: clamp(1.55rem, 7vw, 2.25rem); overflow-wrap: anywhere; }
 }
+
+/* Back to top — clear arrow head, responsive on all pages */
+#backToTop {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 1200;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(94, 179, 246, 0.95), rgba(61, 154, 232, 0.95));
+  color: #fff;
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.96);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background 0.2s ease;
+}
+#backToTop.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+#backToTop:hover,
+#backToTop:focus-visible {
+  background: linear-gradient(160deg, #5eb3f6, #2f8fd9);
+  outline: none;
+}
+#backToTop svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+@media (max-width: 768px) {
+  #backToTop {
+    width: 44px;
+    height: 44px;
+    right: max(0.85rem, env(safe-area-inset-right, 0px));
+    bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 420px) {
+  #backToTop {
+    width: 42px;
+    height: 42px;
+    right: max(0.7rem, env(safe-area-inset-right, 0px));
+    bottom: max(0.7rem, env(safe-area-inset-bottom, 0px));
+  }
+  #backToTop svg {
+    width: 20px;
+    height: 20px;
+  }
+}
