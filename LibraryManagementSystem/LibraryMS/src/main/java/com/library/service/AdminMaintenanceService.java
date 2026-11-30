@@ -56,8 +56,8 @@ public class AdminMaintenanceService {
                     null,
                     false,
                     "Cleanup finished. SQL backup/restore is only available on a local PC with MySQL tools"
-                            + " (mysqldump). On this live host the database is managed in Aiven — use Aiven"
-                            + " backups or export from your local app.",
+                            + " (mysqldump). On this live host the database is managed on Alwaysdata — use"
+                            + " Alwaysdata backups/phpMyAdmin export or export from your local app.",
                     stats.deletedFiles(),
                     stats.freedBytes(),
                     Instant.now());
@@ -79,7 +79,7 @@ public class AdminMaintenanceService {
             throw new BusinessRuleException(
                     "Restore is not available on this live host. The cloud image does not include MySQL client"
                             + " tools. Restore from your local PC (with mysql installed) or restore a backup in"
-                            + " the Aiven console.");
+                            + " Alwaysdata (phpMyAdmin / Databases).");
         }
 
         String dbName = extractDatabaseName(datasourceUrl);

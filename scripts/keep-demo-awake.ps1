@@ -1,24 +1,24 @@
-# Keep LibraryMS live demo awake (Aiven MySQL + SnapDeploy HTTP).
+# Keep LibraryMS live demo awake (Alwaysdata MySQL ping + SnapDeploy HTTP).
 # Preferred interval: every 5 minutes (Windows Task Scheduler) — backup if GitHub cron delays.
 #
 # Register once (PowerShell):
-#   $script = "C:\Users\CodeTech\Desktop\LibraryMS\scripts\keep-demo-awake.ps1"
+#   $script = "C:\Users\CodeTech\Desktop\Library-MS\scripts\keep-demo-awake.ps1"
 #   $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$script`""
 #   $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5) -RepetitionDuration ([TimeSpan]::MaxValue)
-#   Register-ScheduledTask -TaskName "LibraryMS-KeepAwake" -Action $action -Trigger $trigger -Description "Ping Aiven + SnapDeploy every 5 minutes"
+#   Register-ScheduledTask -TaskName "LibraryMS-KeepAwake" -Action $action -Trigger $trigger -Description "Ping Alwaysdata + SnapDeploy every 5 minutes"
 
 $ErrorActionPreference = "Continue"
 
-# --- Edit if Aiven host/port changes (from Aiven Overview) ---
-$AivenHost = "mysql-1151d526-project-ec1.h.aivencloud.com"
-$AivenPort = 25038
-$AivenUser = "avnadmin"
-$AivenDb   = "defaultdb"
+# --- Alwaysdata MySQL (edit if account/DB changes) ---
+$DbHost = "mysql-rohaan2802.alwaysdata.net"
+$DbPort = 3306
+$DbUser = "rohaan2802"
+$DbName = "rohaan2802_libraryms"
 # Prefer env var so password is not stored in git:
-#   [System.Environment]::SetEnvironmentVariable("AIVEN_MYSQL_PASSWORD", "your-password", "User")
-$AivenPassword = $env:AIVEN_MYSQL_PASSWORD
-if (-not $AivenPassword) {
-    Write-Host "Set user env AIVEN_MYSQL_PASSWORD first, then re-run."
+#   [System.Environment]::SetEnvironmentVariable("ALWAYSDATA_MYSQL_PASSWORD", "your-password", "User")
+$DbPassword = $env:ALWAYSDATA_MYSQL_PASSWORD
+if (-not $DbPassword) {
+    Write-Host "Set user env ALWAYSDATA_MYSQL_PASSWORD first, then re-run."
     exit 1
 }
 
@@ -43,12 +43,12 @@ try {
 }
 
 if ($mysql) {
-    Write-Host "ping Aiven $AivenHost:$AivenPort/$AivenDb"
-    $env:MYSQL_PWD = $AivenPassword
-    & $mysql -h $AivenHost -P $AivenPort -u $AivenUser --ssl-mode=REQUIRED --connect-timeout=20 $AivenDb -e "SELECT 1 AS keep_awake, NOW() AS checked_at;"
+    Write-Host "ping Alwaysdata $DbHost:$DbPort/$DbName"
+    $env:MYSQL_PWD = $DbPassword
+    & $mysql -h $DbHost -P $DbPort -u $DbUser --ssl-mode=PREFERRED --connect-timeout=20 $DbName -e "SELECT 1 AS keep_awake, NOW() AS checked_at;"
     $code = $LASTEXITCODE
     Remove-Item Env:MYSQL_PWD -ErrorAction SilentlyContinue
-    if ($code -eq 0) { Write-Host "Aiven OK" } else { Write-Host "Aiven failed exit=$code (Power on in Aiven console if powered off)" }
+    if ($code -eq 0) { Write-Host "Alwaysdata OK" } else { Write-Host "Alwaysdata failed exit=$code (check Remote access + password)" }
 } else {
     Write-Host "mysql.exe not found — install MySQL client or fix path"
 }

@@ -13,21 +13,27 @@ This project is built with:
 
 ---
 
-## Hosting (Alwaysdata)
+## Hosting
 
-Database and deployment target: **Alwaysdata** (MariaDB/MySQL).
+- **App:** SnapDeploy (Spring Boot container) — keep as-is  
+- **Database:** Alwaysdata MySQL — `rohaan2802_libraryms`  
+- Import dump (Desktop): `libraryms-alwaysdata.sql`
 
-Recommended Alwaysdata database name: `rohaan2802_libraryms`  
-Import dump (from Desktop): `libraryms-alwaysdata.sql` (full dump of production DB `defaultdb`).
+Alwaysdata MySQL stays online (no sleep). Enable **Databases → Remote access** so SnapDeploy can connect from outside.
 
-### Production environment variables
+### SnapDeploy environment variables (Alwaysdata MySQL)
 
-Point the Spring Boot app at Alwaysdata MySQL (do not commit real passwords):
+Set the DB trio (password = Alwaysdata MySQL / account password). Leave other vars as they are unless noted:
 
 ```text
-SPRING_DATASOURCE_URL=jdbc:mysql://mysql-rohaan2802.alwaysdata.net:3306/rohaan2802_libraryms?serverTimezone=UTC&characterEncoding=utf8
+SPRING_DATASOURCE_URL=jdbc:mysql://mysql-rohaan2802.alwaysdata.net:3306/rohaan2802_libraryms?serverTimezone=UTC&characterEncoding=utf8&allowPublicKeyRetrieval=true
 SPRING_DATASOURCE_USERNAME=rohaan2802
-SPRING_DATASOURCE_PASSWORD=<alwaysdata-db-password>
+SPRING_DATASOURCE_PASSWORD=<alwaysdata-mysql-password>
+```
+
+Keep (if already set):
+
+```text
 SPRING_PROFILES_ACTIVE=cloud
 SERVER_PORT=8080
 APP_BROWSER_OPEN_ON_START=false
@@ -38,8 +44,6 @@ TOMCAT_MAX_THREADS=20
 APP_UPLOAD_DIR=/app/uploads/profile-pictures
 APP_BACKUP_DIR=/app/backup
 ```
-
-Note: Alwaysdata Free is PHP-oriented. Host the **MySQL data** on Alwaysdata; run the Spring Boot JAR on a Java-capable host (or Alwaysdata “User program” if your plan allows) with the JDBC URL above.
 
 Never commit database passwords or encryption secrets to the repository.
 
