@@ -66,6 +66,13 @@ public class ReportService {
         BigDecimal partiallyWaivedAmount = partiallyWaivedFines.stream().map(this::effectiveWaivedAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
         BigDecimal waivedAmount = fullyWaivedAmount.add(partiallyWaivedAmount);
 
+        // Unpaid issued = net still owed on UNPAID fine rows.
+        BigDecimal unpaidIssuedAmount = nonNegative(fineRepository.sumNetAmountByStatus(FineStatus.UNPAID));
+        BigDecimal paidGrossAmount = nonNegative(fineRepository.sumAmountByStatus(FineStatus.PAID));
+        BigDecimal paidWaivedAdjustment = nonNegative(fineRepository.sumWaivedAmountByStatus(FineStatus.PAID));
+        BigDecimal paidNetAmount = nonNegative(paidGrossAmount.subtract(paidWaivedAdjustment));
+        BigDecimal paidAmount = paidNetAmount;
+
         List<BorrowRecord> liveOverdue = borrowRecordRepository.findAllOverdueWithDetails(LocalDate.now());
         long unpaidNotIssued = liveOverdue.size();
         BigDecimal unpaidNotIssuedAmount = liveOverdue.stream()
