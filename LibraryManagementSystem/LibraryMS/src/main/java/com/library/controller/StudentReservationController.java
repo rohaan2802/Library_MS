@@ -1,5 +1,7 @@
 package com.library.controller;
 
+import com.library.demo.DemoCatalog;
+import com.library.demo.DemoMode;
 import com.library.exception.BusinessRuleException;
 import com.library.messages.UserFacingMessages;
 import com.library.security.LibraryUserDetails;
@@ -18,34 +20,40 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class StudentReservationController {
 
     private final ReservationService reservationService;
+    private final DemoCatalog demoCatalog;
 
-    public StudentReservationController(ReservationService reservationService) {
+    public StudentReservationController(ReservationService reservationService, DemoCatalog demoCatalog) {
         this.reservationService = reservationService;
+        this.demoCatalog = demoCatalog;
     }
 
-    /** Shows the student's own reservations (all statuses). */
     @GetMapping("/student/reservations")
-    public String myReservations(
-            @AuthenticationPrincipal LibraryUserDetails principal,
-            Model model) {
-        model.addAttribute("reservations", reservationService.listForStudent(principal.getUserId()));
+    public String myReservations(@AuthenticationPrincipal LibraryUserDetails principal, Model model) {
+        model.addAttribute(
+                "reservations",
+                DemoMode.isDemo(principal)
+                        ? demoCatalog.reservationsForStudent()
+                        : reservationService.listForStudent(principal.getUserId()));
         return "student/reservations";
     }
 
-    /** Creates a reservation for an unavailable book. */
     @PostMapping("/student/reservations")
     public String createReservation(
             @RequestParam("bookId") String bookId,
             @RequestParam(name = "durationDays", defaultValue = "14") Integer durationDays,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/student/reservations";
+        }
         try {
             var reservation = reservationService.createReservation(principal.getUserId(), bookId, durationDays);
-            redirectAttributes.addFlashAttribute("flashSuccess",
+            redirectAttributes.addFlashAttribute(
+                    "flashSuccess",
                     "Reservation created! You are #" + reservation.getQueuePosition() + " in the queue.");
         } catch (BusinessRuleException ex) {
-            redirectAttributes.addFlashAttribute("flashError",
-                    UserFacingMessages.orGeneric(ex.getMessage()));
+            redirectAttributes.addFlashAttribute(
+                    "flashError", UserFacingMessages.orGeneric(ex.getMessage()));
         } catch (DataIntegrityViolationException ex) {
             redirectAttributes.addFlashAttribute(
                     "flashError",
@@ -54,18 +62,20 @@ public class StudentReservationController {
         return "redirect:/student/reservations";
     }
 
-    /** Cancels a student's own reservation. */
     @PostMapping("/student/reservations/{id}/cancel")
     public String cancelReservation(
             @PathVariable("id") String reservationId,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/student/reservations";
+        }
         try {
             reservationService.cancelByStudent(reservationId, principal.getUserId());
             redirectAttributes.addFlashAttribute("flashSuccess", "Reservation cancelled.");
         } catch (BusinessRuleException ex) {
-            redirectAttributes.addFlashAttribute("flashError",
-                    UserFacingMessages.orGeneric(ex.getMessage()));
+            redirectAttributes.addFlashAttribute(
+                    "flashError", UserFacingMessages.orGeneric(ex.getMessage()));
         } catch (DataIntegrityViolationException ex) {
             redirectAttributes.addFlashAttribute(
                     "flashError",

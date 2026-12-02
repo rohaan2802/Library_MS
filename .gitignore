@@ -1,0 +1,25 @@
+# Build / IDE
+**/target/
+**/.settings/
+**/.classpath
+**/.project
+**/.idea/
+**/*.iml
+**/.vscode/
+
+# Local runtime
+**/uploads/
+**/*.log
+**/reinstall_temp/
+**/cleanup_backup*/
+
+# OS / Office temps
+Thumbs.db
+Desktop.ini
+~$*
+.DS_Store
+
+# Capture helpers / raw frames (regenerate if needed)
+docs/_capture_demo.*
+docs/_process_shots.py
+assets/screenshots/_raw_*.png

@@ -13,6 +13,7 @@
     </nav>
 
     <div th:if="${flashError}" class="alert alert-error" role="alert" th:text="${flashError}">Error</div>
+    <div th:if="${flashWarn}" class="alert alert-warn" role="status" th:text="${flashWarn}">Warn</div>
 
     <section class="dashboard-hero card-elevated">
         <h1>Edit book</h1>

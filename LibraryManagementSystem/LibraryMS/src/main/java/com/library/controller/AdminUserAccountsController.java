@@ -1,5 +1,7 @@
 package com.library.controller;
 
+import com.library.demo.DemoCatalog;
+import com.library.demo.DemoMode;
 import com.library.exception.BusinessRuleException;
 import com.library.messages.UserFacingMessages;
 import com.library.security.LibraryUserDetails;
@@ -21,9 +23,12 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class AdminUserAccountsController {
 
     private final AdminUserAccountService adminUserAccountService;
+    private final DemoCatalog demoCatalog;
 
-    public AdminUserAccountsController(AdminUserAccountService adminUserAccountService) {
+    public AdminUserAccountsController(
+            AdminUserAccountService adminUserAccountService, DemoCatalog demoCatalog) {
         this.adminUserAccountService = adminUserAccountService;
+        this.demoCatalog = demoCatalog;
     }
 
     @ModelAttribute("accountStatuses")
@@ -34,7 +39,11 @@ public class AdminUserAccountsController {
     @GetMapping
     public String list(Model model, @AuthenticationPrincipal LibraryUserDetails principal) {
         model.addAttribute("userEmail", principal.getUsername());
-        model.addAttribute("userAccountRows", adminUserAccountService.listAllForAdminDisplay());
+        model.addAttribute(
+                "userAccountRows",
+                DemoMode.isDemo(principal)
+                        ? demoCatalog.adminUserRows()
+                        : adminUserAccountService.listAllForAdminDisplay());
         return "admin/user-accounts";
     }
 
@@ -43,6 +52,9 @@ public class AdminUserAccountsController {
             @PathVariable String userId,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/admin/users";
+        }
         try {
             adminUserAccountService.approveRejectedByUserId(userId, principal.getUserId());
             redirectAttributes.addFlashAttribute(
@@ -56,14 +68,22 @@ public class AdminUserAccountsController {
     @PostMapping("/{userId}/suspend")
     public String suspend(
             @PathVariable String userId,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/admin/users";
+        }
         return handle(() -> adminUserAccountService.suspendUser(userId), redirectAttributes);
     }
 
     @PostMapping("/{userId}/activate")
     public String activate(
             @PathVariable String userId,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/admin/users";
+        }
         return handle(() -> adminUserAccountService.activateUser(userId), redirectAttributes);
     }
 
@@ -71,14 +91,22 @@ public class AdminUserAccountsController {
     public String setStatus(
             @PathVariable String userId,
             @RequestParam("status") AccountStatus status,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/admin/users";
+        }
         return handle(() -> adminUserAccountService.setAccountStatus(userId, status), redirectAttributes);
     }
 
     @PostMapping("/{userId}/delete")
     public String delete(
             @PathVariable String userId,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/admin/users";
+        }
         try {
             adminUserAccountService.hardDeleteUser(userId);
             redirectAttributes.addFlashAttribute(

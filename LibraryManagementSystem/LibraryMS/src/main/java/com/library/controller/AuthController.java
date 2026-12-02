@@ -1,5 +1,6 @@
 package com.library.controller;
 
+import com.library.demo.DemoAccounts;
 import com.library.security.LibraryLoginFailureHandler;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -20,6 +21,8 @@ public class AuthController {
             }
             session.removeAttribute(LibraryLoginFailureHandler.SESSION_LOGIN_REJECTION_REASON);
         }
+        model.addAttribute("demoAccounts", DemoAccounts.all());
+        model.addAttribute("demoPassword", DemoAccounts.PASSWORD);
         return "auth/login";
     }
 

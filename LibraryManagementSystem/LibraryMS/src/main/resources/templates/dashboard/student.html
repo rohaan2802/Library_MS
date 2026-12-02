@@ -4,6 +4,7 @@
 <body class="page-dashboard">
 <header th:replace="~{fragments/layout :: site-header}"></header>
 <main class="container dashboard-main">
+    <div th:if="${flashWarn}" class="alert alert-warn" role="status" th:text="${flashWarn}">Demo</div>
     <section class="dashboard-hero card-elevated">
         <div class="dashboard-hero-layout">
             <div class="dashboard-profile-slot" th:if="${profilePictureUrl != null}">

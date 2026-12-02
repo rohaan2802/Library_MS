@@ -1,10 +1,14 @@
 package com.library.controller;
 
+import com.library.demo.DemoCatalog;
+import com.library.demo.DemoMode;
 import com.library.entity.Fine;
 import com.library.exception.BusinessRuleException;
 import com.library.messages.UserFacingMessages;
 import com.library.security.LibraryUserDetails;
 import com.library.service.ReturnService;
+import java.util.List;
+import java.util.Map;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,14 +21,25 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class LibrarianReturnController {
 
     private final ReturnService returnService;
+    private final DemoCatalog demoCatalog;
 
-    public LibrarianReturnController(ReturnService returnService) {
+    public LibrarianReturnController(ReturnService returnService, DemoCatalog demoCatalog) {
         this.returnService = returnService;
+        this.demoCatalog = demoCatalog;
     }
 
     /** Lists all active (unreturned) loans. */
     @GetMapping("/librarian/active-loans")
-    public String activeLoans(Model model) {
+    public String activeLoans(@AuthenticationPrincipal LibraryUserDetails principal, Model model) {
+        if (DemoMode.isDemo(principal)) {
+            model.addAttribute("activeLoans", demoCatalog.activeLoans());
+            model.addAttribute("recentlyReturnedLoans", List.of());
+            model.addAttribute("undoAllowedByRecord", Map.of());
+            model.addAttribute("fineStatusByRecord", Map.of());
+            model.addAttribute("fineAmountByRecord", Map.of());
+            model.addAttribute("undoMessageByRecord", Map.of());
+            return "librarian/active-loans";
+        }
         var recentlyReturned = returnService.listReturnsForUndoSection();
         var undoAllowed = new java.util.HashMap<String, Boolean>();
         var fineStatusByRecord = new java.util.HashMap<String, String>();
@@ -61,6 +76,9 @@ public class LibrarianReturnController {
             @PathVariable String recordId,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/active-loans";
+        }
         try {
             Fine fine = returnService.returnBook(recordId, principal.getUserId());
             if (fine == null) {
@@ -83,6 +101,9 @@ public class LibrarianReturnController {
             @PathVariable String recordId,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/active-loans";
+        }
         try {
             returnService.undoReturn(recordId, principal.getUserId());
             redirectAttributes.addFlashAttribute("flashSuccess", "Return has been undone successfully.");

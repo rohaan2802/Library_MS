@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Library_MS – Multi-Role Library Management System | Mohammad Rohaan</title>
+<meta name="description" content="Spring Boot library portal with Admin, Librarian, and Student roles: catalog, borrow/return, reservations, fines, receipts, reports, demo accounts, and responsive UI.">
+<meta name="author" content="Mohammad Rohaan">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://rohaan2802.github.io/Library_MS/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Library_MS – Library Management System">
+<meta property="og:description" content="Full-stack Spring Boot library management with role-based portals, MySQL persistence, SnapDeploy live demo, and in-memory recruiter walkthroughs.">
+<meta property="og:url" content="https://rohaan2802.github.io/Library_MS/">
+<meta property="og:image" content="https://rohaan2802.github.io/Library_MS/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lms-theme');var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light')t=q;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="container nav-inner">
+<a class="brand" href="#top" aria-label="Library_MS home"><span class="brand-logo" aria-hidden="true">LM</span><span>Library_MS</span></a>
+<nav class="nav-panel" id="nav-panel" aria-label="Page sections">
+<ul class="nav-links" id="nav-links">
+<li><a href="#links">Links</a></li>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#inside">What's Inside</a></li>
+<li><a href="#breakdown">Roles</a></li>
+<li><a href="#structure">Structure</a></li>
+<li><a href="#setup">Setup</a></li>
+<li><a href="#demo">Demo</a></li>
+<li><a href="#gallery">Screenshots</a></li>
+<li><a href="#results">Results</a></li>
+<li><a href="#author">Author</a></li>
+<li><a href="https://libraryms.containers.snapdeploy.app" target="_blank" rel="noopener">Live App</a></li>
+</ul>
+</nav>
+<div class="nav-tools">
+<button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-label="Switch theme">
+<svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 14.3A8.4 8.4 0 1 1 9.7 3a7 7 0 1 0 11.3 11.3z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+</button>
+</div>
+</div>
+</header>
+
+<main id="main">
+<section class="hero">
+<div class="container">
+<span class="eyebrow reveal">Java · Spring Boot · Thymeleaf · MySQL · Security</span>
+<h1 class="reveal">Library_MS</h1>
+<p class="lead reveal">A recruiter-ready, multi-role university library portal covering catalog control, borrow/return, reservations, renewals, fines/receipts, and admin reporting — with a SnapDeploy live instance, documented local run path, and 24 framed demo captures.</p>
+<div class="badges reveal">
+<a href="https://github.com/rohaan2802/Library_MS"><img alt="Java" src="https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"></a>
+<a href="https://github.com/rohaan2802/Library_MS"><img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?style=for-the-badge&logo=springboot&logoColor=white"></a>
+<a href="https://github.com/rohaan2802/Library_MS"><img alt="MySQL" src="https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white"></a>
+<a href="https://github.com/rohaan2802/Library_MS"><img alt="Maven" src="https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white"></a>
+<a href="https://github.com/rohaan2802/Library_MS"><img alt="Spring Security" src="https://img.shields.io/badge/Spring%20Security-Session-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white"></a>
+<a href="https://libraryms.containers.snapdeploy.app"><img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-SnapDeploy-0F4C81?style=for-the-badge&logo=googlecloud&logoColor=white"></a>
+<a href="https://rohaan2802.github.io/Library_MS/"><img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-Site-222?style=for-the-badge&logo=githubpages&logoColor=white"></a>
+<a href="https://github.com/rohaan2802/Library_MS"><img alt="Responsive" src="https://img.shields.io/badge/UI-Responsive-0F766E?style=for-the-badge&logo=css3&logoColor=white"></a>
+<a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge"></a>
+</div>
+<div class="cta reveal">
+<a class="btn btn-primary" href="https://libraryms.containers.snapdeploy.app">Open live app</a>
+<a class="btn btn-ghost" href="https://github.com/rohaan2802/Library_MS">Repository</a>
+<a class="btn btn-ghost" href="#gallery">Screenshots</a>
+<a class="btn btn-ghost" href="#setup">Run locally</a>
+</div>
+<div class="stats reveal">
+<div class="stat"><b>3</b><span>Role portals</span></div>
+<div class="stat"><b>24</b><span>Framed captures</span></div>
+<div class="stat"><b>Live</b><span>SnapDeploy URL</span></div>
+<div class="stat"><b>run.bat</b><span>One-click local start</span></div>
+</div>
+</div>
+</section>
+
+<section id="links">
+<div class="container">
+<h2 class="reveal">Live Links</h2>
+<p class="sub reveal">Primary HTTPS destinations for this project.</p>
+<div class="table-wrap reveal">
+<table>
+<thead><tr><th>What</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>Live application (SnapDeploy)</td><td><a href="https://libraryms.containers.snapdeploy.app">https://libraryms.containers.snapdeploy.app</a></td></tr>
+<tr><td>Repository</td><td><a href="https://github.com/rohaan2802/Library_MS">https://github.com/rohaan2802/Library_MS</a></td></tr>
+<tr><td>GitHub Pages</td><td><a href="https://rohaan2802.github.io/Library_MS/">https://rohaan2802.github.io/Library_MS/</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="overview">
+<div class="container">
+<h2 class="reveal">Overview</h2>
+<p class="sub reveal">Library_MS models a campus library end-to-end: registration approval, catalog/inventory, borrow requests, issue/return, reservation queues, renewals, fine lifecycle with receipts, and admin reports — secured with Spring Security sessions and persisted on MySQL.</p>
+<div class="grid reveal">
+<article class="card"><span class="tag">Inputs</span><h3>What the system consumes</h3><p>Datasource settings in <code>application.properties</code> (or host env vars), optional SQL under <code>docs/</code> and <code>DB_BackUP/</code>, librarian/admin actions, and student requests. Demo emails use a shared password and keep sample rows in memory only.</p></article>
+<article class="card"><span class="tag">Methods</span><h3>How work is done</h3><p>Role-aware controllers and services enforce borrow limits, reservation queueing, fine status updates, receipts, and report aggregates. Shared CSS/JS provides responsive tables, hamburger navigation, and interaction-aware live refresh.</p></article>
+<article class="card"><span class="tag">Outputs</span><h3>What you can verify</h3><p>Role dashboards, catalog/loan/fine tables, receipts, admin reports, the SnapDeploy live site, this Pages gallery, and a local <code>run.bat</code> / <code>run-local.ps1</code> launcher.</p></article>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+<h2 class="reveal">Feature Highlights</h2>
+<p class="sub reveal">Capabilities packaged for walkthroughs and recruiter demos.</p>
+<div class="grid reveal">
+<article class="card"><h3>Role-based portals</h3><p>Separate Student, Librarian, and Admin experiences with clear navigation and session-based authorization.</p></article>
+<article class="card"><h3>Circulation desk</h3><p>Borrow requests, issue tracking, returns, undo-return, and renewal eligibility messages.</p></article>
+<article class="card"><h3>Reservations &amp; fines</h3><p>Queue fulfillment, fine status updates, waived adjustments, and printable receipts.</p></article>
+<article class="card"><h3>Safe demo mode</h3><p>Named demo accounts on the login page; sample data never mixes into real MySQL accounts.</p></article>
+<article class="card"><h3>Responsive UI</h3><p>Desktop tables with parent horizontal scroll on narrow screens; mobile menu and compact headers.</p></article>
+<article class="card"><h3>Ops-ready packaging</h3><p>Maven project, Dockerfile / render stubs, DB dump, final report PDF, and one-click local run scripts.</p></article>
+</div>
+</div>
+</section>
+
+<section id="inside">
+<div class="container">
+<h2 class="reveal">What's Inside</h2>
+<p class="sub reveal">Maintained application source plus recruiter-facing presentation assets.</p>
+<div class="table-wrap reveal">
+<table>
+<thead><tr><th>Section</th><th>Location</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td>Spring Boot app</td><td><code>LibraryManagementSystem/LibraryMS/</code></td><td><span class="clamp"><code>pom.xml</code>, Java, Thymeleaf, static CSS/JS, tests</span></td></tr>
+<tr><td>Schema &amp; QA</td><td><code>LibraryManagementSystem/LibraryMS/docs/</code></td><td><span class="clamp">SQL schema, ERD images, testing reports</span></td></tr>
+<tr><td>DB backup</td><td><code>LibraryManagementSystem/DB_BackUP/</code></td><td><span class="clamp">MySQL dump for restore</span></td></tr>
+<tr><td>Final report</td><td><code>Final_Project_Report/FinalReport.pdf</code></td><td><span class="clamp">Written project report (PDF)</span></td></tr>
+<tr><td>Pages site</td><td><code>index.html</code> + <code>assets/</code></td><td><span class="clamp">Webpage, themes, 24 screenshots</span></td></tr>
+<tr><td>Local launcher</td><td><code>run.bat</code>, <code>run-local.ps1</code></td><td><span class="clamp">Starts app and opens browser</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="breakdown">
+<div class="container">
+<h2 class="reveal">Role Breakdown</h2>
+<p class="sub reveal">Shared demo password: <code>Demo@1234</code>.</p>
+<details class="acc reveal" open>
+<summary>
+<span class="num">Student</span>
+<span class="acc-label">Browse, request, renew, track fines<span class="meta">demo.student@library.demo</span></span>
+<span class="chev" aria-hidden="true">▾</span>
+</summary>
+<div class="acc-body"><p>Search books, submit borrow requests or reserves, manage loans/renewals, reservations, and fines.</p></div>
+</details>
+<details class="acc reveal">
+<summary>
+<span class="num">Librarian</span>
+<span class="acc-label">Catalog + circulation<span class="meta">demo.librarian@library.demo</span></span>
+<span class="chev" aria-hidden="true">▾</span>
+</summary>
+<div class="acc-body"><p>Manage books, approve/reject requests, process returns, update fines, fulfill reservations, open receipts.</p></div>
+</details>
+<details class="acc reveal">
+<summary>
+<span class="num">Admin</span>
+<span class="acc-label">Accounts + reports<span class="meta">demo.admin@library.demo</span></span>
+<span class="chev" aria-hidden="true">▾</span>
+</summary>
+<div class="acc-body"><p>Pending registrations, user accounts, fines / overdue / issued / activity reports.</p></div>
+</details>
+</div>
+</section>
+
+<section id="structure">
+<div class="container">
+<h2 class="reveal">Folder Structure</h2>
+<p class="sub reveal">GitHub repository name remains <strong>Library_MS</strong>.</p>
+<div class="code-wrap tree-wrap reveal">
+<div class="code-bar"><span class="code-label">Folder structure</span><button type="button" class="copy" aria-label="Copy folder structure">Copy</button></div>
+<pre class="tree" tabindex="0" aria-label="Folder structure">Library_MS/
+├── LibraryManagementSystem/
+│   ├── LibraryMS/                 # Spring Boot app (pom.xml)
+│   │   ├── src/main/java/         # Controllers, services, security, demo
+│   │   ├── src/main/resources/    # Templates + static CSS/JS
+│   │   ├── src/test/java/
+│   │   ├── docs/                  # Schema, ERD, QA
+│   │   └── pom.xml
+│   └── DB_BackUP/
+├── Final_Project_Report/
+│   └── FinalReport.pdf
+├── assets/                        # Pages CSS/JS + screenshots/thumbs
+├── docs/                          # Recruiter notes / demo guide
+├── index.html
+├── run.bat / run-local.ps1
+├── Dockerfile / render.yaml
+└── README.md</pre>
+</div>
+</div>
+</section>
+
+<section id="setup">
+<div class="container">
+<h2 class="reveal">Setup &amp; Local Run</h2>
+<p class="sub reveal">Prerequisites: JDK 17+, Maven 3.9+, MySQL 8 configured in <code>application.properties</code>.</p>
+<div class="reveal">
+<h3>One-click (Windows)</h3>
+<div class="code-wrap code-wrap-compact"><div class="code-bar"><span class="code-label">Command</span><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<pre class="code"><code>run.bat
+# or: powershell -File .\run-local.ps1</code></pre></div>
+<p>The launcher starts Spring Boot on <code>0.0.0.0:8081</code> and opens <code>http://127.0.0.1:8081/login</code> in your default browser.</p>
+<h3>Manual</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-label">PowerShell</span><button type="button" class="copy" aria-label="Copy run commands">Copy</button></div>
+<pre class="code"><code>cd LibraryManagementSystem\LibraryMS
+mvn -DskipTests spring-boot:run "-Dspring-boot.run.jvmArguments=-Dserver.address=0.0.0.0"</code></pre></div>
+</div>
+</div>
+</section>
+
+<section id="demo">
+<div class="container">
+<h2 class="reveal">Demo Walkthrough</h2>
+<p class="sub reveal">Use either the SnapDeploy live app or a local run. Prefer demo cards on the login page for a safe, in-memory walkthrough.</p>
+<ol class="reveal">
+<li>Open the live app or local login page.</li>
+<li>Choose Student → Search Books → Request / Reserve → My Loans / Fines.</li>
+<li>Sign out → Librarian → approve requests, returns, fine updates, reservations.</li>
+<li>Sign out → Admin → users, pending registrations, reports.</li>
+</ol>
+<p class="note reveal">Live cloud data depends on the SnapDeploy + MySQL environment. Demo cards keep sample rows out of real MySQL accounts.</p>
+</div>
+</section>
+
+<section id="gallery">
+<div class="container">
+<h2 class="reveal">Screenshots</h2>
+<p class="sub reveal">Same 24 figures as the README — ERD, live role portals, demo-source card, and mobile. Cards show the <strong>full</strong> framed image (<code>object-fit: contain</code>); open the lightbox to zoom. Search / filter, Previous/Next, keyboard arrows, and swipe are supported.</p>
+<div class="toolbar reveal" role="group" aria-label="Filter screenshots">
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg><input id="search" type="search" placeholder="Search screenshots…" aria-label="Search screenshots"></div>
+<button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+<button class="chip" type="button" data-filter="docs" aria-pressed="false">Docs</button>
+<button class="chip" type="button" data-filter="student" aria-pressed="false">Student</button>
+<button class="chip" type="button" data-filter="librarian" aria-pressed="false">Librarian</button>
+<button class="chip" type="button" data-filter="admin" aria-pressed="false">Admin</button>
+<button class="chip" type="button" data-filter="code" aria-pressed="false">Code</button>
+<button class="chip" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+</div>
+<div class="gallery">
+<figure class="shot reveal" data-cat="docs" data-full="assets/screenshots/01_database_erd.png"><button type="button" aria-label="Enlarge: Database ERD"><div class="thumb"><img src="assets/thumbs/01_database_erd.webp" alt="Database ERD" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>1. Database ERD<span>Docs</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="student" data-full="assets/screenshots/02_login_demo.png"><button type="button" aria-label="Enlarge: Login with demo accounts"><div class="thumb"><img src="assets/thumbs/02_login_demo.webp" alt="Login with demo accounts" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>2. Login with demo accounts<span>Overview</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="student" data-full="assets/screenshots/03_student_dashboard.png"><button type="button" aria-label="Enlarge: Student dashboard"><div class="thumb"><img src="assets/thumbs/03_student_dashboard.webp" alt="Student dashboard" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>3. Student dashboard<span>Student</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="student" data-full="assets/screenshots/04_student_books.png"><button type="button" aria-label="Enlarge: Student search books"><div class="thumb"><img src="assets/thumbs/04_student_books.webp" alt="Student search books" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>4. Student search books<span>Student</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="student" data-full="assets/screenshots/05_student_my_loans.png"><button type="button" aria-label="Enlarge: Student my loans"><div class="thumb"><img src="assets/thumbs/05_student_my_loans.webp" alt="Student my loans" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>5. Student my loans<span>Student</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="student" data-full="assets/screenshots/06_student_borrow_requests.png"><button type="button" aria-label="Enlarge: Student borrow requests"><div class="thumb"><img src="assets/thumbs/06_student_borrow_requests.webp" alt="Student borrow requests" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>6. Student borrow requests<span>Student</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="student" data-full="assets/screenshots/07_student_reservations.png"><button type="button" aria-label="Enlarge: Student reservations"><div class="thumb"><img src="assets/thumbs/07_student_reservations.webp" alt="Student reservations" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>7. Student reservations<span>Student</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="student" data-full="assets/screenshots/08_student_fines.png"><button type="button" aria-label="Enlarge: Student fines"><div class="thumb"><img src="assets/thumbs/08_student_fines.webp" alt="Student fines" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>8. Student fines<span>Student</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="librarian" data-full="assets/screenshots/09_librarian_dashboard.png"><button type="button" aria-label="Enlarge: Librarian dashboard"><div class="thumb"><img src="assets/thumbs/09_librarian_dashboard.webp" alt="Librarian dashboard" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>9. Librarian dashboard<span>Librarian</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="librarian" data-full="assets/screenshots/10_librarian_books.png"><button type="button" aria-label="Enlarge: Librarian catalog"><div class="thumb"><img src="assets/thumbs/10_librarian_books.webp" alt="Librarian catalog" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>10. Librarian catalog<span>Librarian</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="librarian" data-full="assets/screenshots/11_librarian_borrow_requests.png"><button type="button" aria-label="Enlarge: Librarian borrow requests"><div class="thumb"><img src="assets/thumbs/11_librarian_borrow_requests.webp" alt="Librarian borrow requests" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>11. Librarian borrow requests<span>Librarian</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="librarian" data-full="assets/screenshots/12_librarian_active_loans.png"><button type="button" aria-label="Enlarge: Librarian active loans"><div class="thumb"><img src="assets/thumbs/12_librarian_active_loans.webp" alt="Librarian active loans" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>12. Librarian active loans<span>Librarian</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="librarian" data-full="assets/screenshots/13_librarian_fines.png"><button type="button" aria-label="Enlarge: Librarian fines desk"><div class="thumb"><img src="assets/thumbs/13_librarian_fines.webp" alt="Librarian fines desk" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>13. Librarian fines desk<span>Librarian</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="librarian" data-full="assets/screenshots/14_librarian_reservations.png"><button type="button" aria-label="Enlarge: Librarian reservations"><div class="thumb"><img src="assets/thumbs/14_librarian_reservations.webp" alt="Librarian reservations" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>14. Librarian reservations<span>Librarian</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="admin" data-full="assets/screenshots/15_admin_dashboard.png"><button type="button" aria-label="Enlarge: Admin dashboard"><div class="thumb"><img src="assets/thumbs/15_admin_dashboard.webp" alt="Admin dashboard" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>15. Admin dashboard<span>Admin</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="admin" data-full="assets/screenshots/16_admin_users.png"><button type="button" aria-label="Enlarge: Admin all users"><div class="thumb"><img src="assets/thumbs/16_admin_users.webp" alt="Admin all users" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>16. Admin all users<span>Admin</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="admin" data-full="assets/screenshots/17_admin_pending_registrations.png"><button type="button" aria-label="Enlarge: Admin pending registrations"><div class="thumb"><img src="assets/thumbs/17_admin_pending_registrations.webp" alt="Admin pending registrations" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>17. Admin pending registrations<span>Admin</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="admin" data-full="assets/screenshots/18_admin_report_fines.png"><button type="button" aria-label="Enlarge: Admin fines report"><div class="thumb"><img src="assets/thumbs/18_admin_report_fines.webp" alt="Admin fines report" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>18. Admin fines report<span>Admin</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="admin" data-full="assets/screenshots/19_admin_report_overdue.png"><button type="button" aria-label="Enlarge: Admin overdue report"><div class="thumb"><img src="assets/thumbs/19_admin_report_overdue.webp" alt="Admin overdue report" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>19. Admin overdue report<span>Admin</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="admin" data-full="assets/screenshots/20_admin_report_issued.png"><button type="button" aria-label="Enlarge: Admin issued books report"><div class="thumb"><img src="assets/thumbs/20_admin_report_issued.webp" alt="Admin issued books report" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>20. Admin issued books report<span>Admin</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="code" data-full="assets/screenshots/21_demo_accounts_source.png"><button type="button" aria-label="Enlarge: DemoAccounts source"><div class="thumb"><img src="assets/thumbs/21_demo_accounts_source.webp" alt="DemoAccounts source" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>21. DemoAccounts source<span>Code</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="mobile" data-full="assets/screenshots/22_mobile_login.png"><button type="button" aria-label="Enlarge: Mobile login"><div class="thumb"><img src="assets/thumbs/22_mobile_login.webp" alt="Mobile login" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>22. Mobile login<span>Mobile</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="mobile" data-full="assets/screenshots/23_mobile_student_nav.png"><button type="button" aria-label="Enlarge: Mobile student navigation"><div class="thumb"><img src="assets/thumbs/23_mobile_student_nav.webp" alt="Mobile student navigation" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>23. Mobile student navigation<span>Mobile</span></figcaption></button></figure>
+<figure class="shot reveal" data-cat="mobile" data-full="assets/screenshots/24_mobile_student_books.png"><button type="button" aria-label="Enlarge: Mobile student books"><div class="thumb"><img src="assets/thumbs/24_mobile_student_books.webp" alt="Mobile student books" width="960" height="600" loading="lazy" decoding="async"></div><figcaption>24. Mobile student books<span>Mobile</span></figcaption></button></figure>
+</div>
+<p class="empty" id="no-results">No screenshots match your search.</p>
+</div>
+</section>
+
+<section id="results">
+<div class="container">
+<h2 class="reveal">Results &amp; Limitations</h2>
+<ul class="reveal">
+<li><strong>Live app:</strong> <a href="https://libraryms.containers.snapdeploy.app">libraryms.containers.snapdeploy.app</a></li>
+<li><strong>Local:</strong> <code>run.bat</code> / Maven on port 8081; demo login for all three roles verified during capture.</li>
+<li><strong>Gallery:</strong> 24 × 1440×900 full frames + 960×600 thumbs with slate matte for contrast; cards use contain so the whole UI is visible.</li>
+<li><strong>Limitations:</strong> Real persistence needs MySQL; demo rows are ephemeral; never commit datasource secrets.</li>
+</ul>
+</div>
+</section>
+
+<section id="author">
+<div class="container">
+<h2 class="reveal">About the Author</h2>
+<p class="reveal"><strong>Mohammad Rohaan</strong> · BS Computer Science – FAST-NUCES</p>
+<ul class="reveal">
+<li>GitHub: <a href="https://github.com/rohaan2802">@rohaan2802</a></li>
+<li>Email: <a href="mailto:m.rohaanarshad@gmail.com">m.rohaanarshad@gmail.com</a></li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<p>Library_MS · <a href="https://github.com/rohaan2802/Library_MS">GitHub</a> · <a href="https://libraryms.containers.snapdeploy.app">Live app</a> · MIT</p>
+</div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 9h-4v5H9v-5H5l7-9z"/></svg></button>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+<button class="lb-btn close" type="button" aria-label="Close">×</button>
+<button class="lb-btn prev" type="button" aria-label="Previous screenshot">‹</button>
+<img alt="">
+<button class="lb-btn next" type="button" aria-label="Next screenshot">›</button>
+<p></p>
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

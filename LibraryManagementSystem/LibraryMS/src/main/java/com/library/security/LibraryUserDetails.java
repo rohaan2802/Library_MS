@@ -19,8 +19,14 @@ public class LibraryUserDetails implements UserDetails {
     private final Double profilePictureFocalX;
     private final Double profilePictureFocalY;
     private final Collection<? extends GrantedAuthority> authorities;
+    /** True for hardcoded demo accounts (in-memory sample data only). */
+    private final boolean demo;
 
     public LibraryUserDetails(User user, String plainUserId) {
+        this(user, plainUserId, false);
+    }
+
+    public LibraryUserDetails(User user, String plainUserId, boolean demo) {
         this.userId = user.getUserId();
         this.plainUserId = plainUserId != null ? plainUserId : "";
         this.fullName = user.getFullName() != null ? user.getFullName() : "";
@@ -30,6 +36,11 @@ public class LibraryUserDetails implements UserDetails {
         this.profilePictureFocalX = user.getProfilePictureFocalX();
         this.profilePictureFocalY = user.getProfilePictureFocalY();
         this.authorities = List.of(new SimpleGrantedAuthority("ROLE_" + user.getUserRole().name()));
+        this.demo = demo;
+    }
+
+    public boolean isDemo() {
+        return demo;
     }
 
     public String getUserId() {

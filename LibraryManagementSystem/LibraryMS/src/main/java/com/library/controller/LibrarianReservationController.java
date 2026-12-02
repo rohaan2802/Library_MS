@@ -1,5 +1,7 @@
 package com.library.controller;
 
+import com.library.demo.DemoCatalog;
+import com.library.demo.DemoMode;
 import com.library.exception.BusinessRuleException;
 import com.library.messages.UserFacingMessages;
 import com.library.security.LibraryUserDetails;
@@ -18,46 +20,51 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class LibrarianReservationController {
 
     private final ReservationService reservationService;
+    private final DemoCatalog demoCatalog;
 
-    public LibrarianReservationController(ReservationService reservationService) {
+    public LibrarianReservationController(ReservationService reservationService, DemoCatalog demoCatalog) {
         this.reservationService = reservationService;
+        this.demoCatalog = demoCatalog;
     }
 
-    /**
-     * Lists all reservations for librarian management.
-     * Supports filter: "ready" (default), "expired", or "all".
-     */
     @GetMapping("/librarian/reservations")
     public String listReservations(
             @RequestParam(name = "filter", defaultValue = "ready") String filter,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             Model model) {
         String normalizedFilter = filter == null ? "ready" : filter.toLowerCase();
         if (!"all".equals(normalizedFilter) && !"expired".equals(normalizedFilter)) {
             normalizedFilter = "ready";
         }
-        model.addAttribute(
-                "reservations",
-                "all".equals(normalizedFilter)
-                        ? reservationService.listAll()
-                        : "expired".equals(normalizedFilter)
-                                ? reservationService.listExpired()
-                                : reservationService.listReady());
+        if (DemoMode.isDemo(principal)) {
+            model.addAttribute("reservations", demoCatalog.reservationsByFilter(normalizedFilter));
+        } else {
+            model.addAttribute(
+                    "reservations",
+                    "all".equals(normalizedFilter)
+                            ? reservationService.listAll()
+                            : "expired".equals(normalizedFilter)
+                                    ? reservationService.listExpired()
+                                    : reservationService.listReady());
+        }
         model.addAttribute("filter", normalizedFilter);
         return "librarian/reservations";
     }
 
-    /** Mark a READY reservation as fulfilled. */
     @PostMapping("/librarian/reservations/{id}/fulfill")
     public String fulfill(
             @PathVariable("id") String reservationId,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/reservations";
+        }
         try {
             reservationService.markFulfilled(reservationId, principal.getUserId());
             redirectAttributes.addFlashAttribute("flashSuccess", "Reservation marked as fulfilled.");
         } catch (BusinessRuleException ex) {
-            redirectAttributes.addFlashAttribute("flashError",
-                    UserFacingMessages.orGeneric(ex.getMessage()));
+            redirectAttributes.addFlashAttribute(
+                    "flashError", UserFacingMessages.orGeneric(ex.getMessage()));
         } catch (DataIntegrityViolationException ex) {
             redirectAttributes.addFlashAttribute(
                     "flashError",
@@ -66,17 +73,20 @@ public class LibrarianReservationController {
         return "redirect:/librarian/reservations";
     }
 
-    /** Cancel a reservation. */
     @PostMapping("/librarian/reservations/{id}/cancel")
     public String cancel(
             @PathVariable("id") String reservationId,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/reservations";
+        }
         try {
             reservationService.cancelByLibrarian(reservationId);
             redirectAttributes.addFlashAttribute("flashSuccess", "Reservation cancelled.");
         } catch (BusinessRuleException ex) {
-            redirectAttributes.addFlashAttribute("flashError",
-                    UserFacingMessages.orGeneric(ex.getMessage()));
+            redirectAttributes.addFlashAttribute(
+                    "flashError", UserFacingMessages.orGeneric(ex.getMessage()));
         } catch (DataIntegrityViolationException ex) {
             redirectAttributes.addFlashAttribute(
                     "flashError",
@@ -84,5 +94,4 @@ public class LibrarianReservationController {
         }
         return "redirect:/librarian/reservations";
     }
-
 }

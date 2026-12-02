@@ -12,6 +12,7 @@
 
     <div th:if="${flashSuccess}" class="alert alert-success" role="status" th:text="${flashSuccess}">Saved</div>
     <div th:if="${flashError}" class="alert alert-error" role="alert" th:text="${flashError}">Error</div>
+    <div th:if="${flashWarn}" class="alert alert-warn" role="status" th:text="${flashWarn}">Warn</div>
 
     <section class="dashboard-hero card-elevated">
         <p class="eyebrow">Catalog</p>
@@ -88,19 +89,19 @@
                     <td colspan="8" class="empty-state">No books added yet.</td>
                 </tr>
                 <tr th:each="book : ${books}">
-                    <td th:text="${book.bookId}">ID</td>
-                    <td th:text="${book.title}">Title</td>
-                    <td th:text="${book.author}">Author</td>
-                    <td>
+                    <td data-label="Book ID" th:text="${book.bookId}">ID</td>
+                    <td data-label="Title" th:text="${book.title}">Title</td>
+                    <td data-label="Author" th:text="${book.author}">Author</td>
+                    <td data-label="ISBN">
                         <span sec:authorize="hasRole('LIBRARIAN')" th:text="${book.isbn}">ISBN</span>
                         <span sec:authorize="!hasRole('LIBRARIAN')">—</span>
                     </td>
-                    <td th:text="${book.category != null ? book.category : '—'}">—</td>
-                    <td th:text="${book.finePerDayPkr + ' PKR'}">50 PKR</td>
-                    <td>
+                    <td data-label="Category" th:text="${book.category != null ? book.category : '—'}">—</td>
+                    <td data-label="Fine/day" th:text="${book.finePerDayPkr + ' PKR'}">50 PKR</td>
+                    <td data-label="Available">
                         <span th:text="${book.availableCopies}">0</span>/<span th:text="${book.totalCopies}">0</span>
                     </td>
-                    <td class="actions-cell">
+                    <td class="actions-cell" data-label="Actions">
                         <a class="btn btn-outline btn-sm" th:href="@{/librarian/books/{id}/edit(id=${book.bookId})}">Edit</a>
                         <form class="inline-action"
                               th:action="@{/librarian/books/{id}/delete(id=${book.bookId})}"

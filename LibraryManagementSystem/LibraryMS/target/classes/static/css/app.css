@@ -53,7 +53,24 @@ a:hover {
     backdrop-filter: blur(10px);
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 1000;
+}
+
+/* Header nearly full-bleed; only a tiny inset from screen edges */
+.site-header > .container {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    padding-inline: max(12px, env(safe-area-inset-left, 0px))
+        max(12px, env(safe-area-inset-right, 0px));
+    box-sizing: border-box;
+}
+
+.nav-toggle {
+    position: relative;
+    z-index: 1001;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .header-inner {
@@ -63,6 +80,9 @@ a:hover {
     gap: 1rem;
     padding: 0.85rem 0;
     flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .brand {
@@ -130,7 +150,8 @@ a:hover {
     display: block;
     overflow: hidden;
     white-space: normal;
-    word-break: break-all;
+    overflow-wrap: break-word;
+    word-break: break-word;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -232,9 +253,9 @@ a:hover {
     border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-/* Sign-in only: slightly wider card than default. */
+/* Sign-in: slightly tighter so laptop view needs no page H-scroll. */
 .page-login .auth-card {
-    width: min(480px, 100%);
+    width: min(860px, calc(100% - 2rem));
 }
 
 /* Registration: make the create-account form wider. */
@@ -560,8 +581,8 @@ select:-webkit-autofill:focus {
 
 .librarian-borrow-requests-table th,
 .librarian-borrow-requests-table td {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .librarian-borrow-requests-table .student-col {
@@ -770,19 +791,52 @@ select:-webkit-autofill:focus {
     margin-top: 1.25rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    gap: 1rem;
     align-items: center;
+}
+
+/* Long one-line buttons: scroll inside parent, not the page. */
+.dashboard-hero-main,
+.panel-h-scroll {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+}
+
+.dashboard-actions .btn,
+.admin-dashboard-actions-grid .btn,
+.student-dashboard-actions-grid .btn,
+.librarian-dashboard-actions-grid .btn {
+    white-space: nowrap;
+}
+
+.dashboard-main > .dashboard-hero {
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-main > .dashboard-hero:last-of-type {
+    margin-bottom: 0;
+}
+
+.fines-filter-actions {
+    gap: 0.85rem;
+}
+
+.fines-filter-actions .btn {
+    white-space: nowrap;
 }
 
 .librarian-dashboard-actions-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem;
+    gap: 1.35rem;
     align-items: stretch;
 }
 
 .librarian-dashboard-actions-grid .btn {
-    width: 90%;
+    width: 100%;
 }
 
 /* Keep first four buttons in a 2x2 grid; center the last action below them. */
@@ -795,12 +849,12 @@ select:-webkit-autofill:focus {
 .student-dashboard-actions-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem;
+    gap: 1.35rem;
     align-items: stretch;
 }
 
 .student-dashboard-actions-grid .btn {
-    width: 90%;
+    width: 100%;
     font-size: 1.1rem;
     font-weight: 600;
 }
@@ -837,12 +891,12 @@ select:-webkit-autofill:focus {
 .admin-dashboard-actions-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem;
+    gap: 1.35rem;
     align-items: stretch;
 }
 
 .admin-dashboard-actions-grid .btn {
-    width: 90%;
+    width: 100%;
     font-size: 1.1rem;
     font-weight: 600;
     min-height: 46px;
@@ -947,18 +1001,46 @@ select:-webkit-autofill:focus {
     color: var(--muted);
 }
 
-.table-wrap {
+.table-wrap,
+.data-table-wrap {
+    display: block;
     overflow-x: auto;
+    overflow-y: hidden;
     margin-top: 1rem;
+    margin-bottom: 0;
     width: 100%;
     max-width: 100%;
+    min-width: 0;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+}
+
+/* Keep wide tables from expanding the whole page (causes huge empty mobile scroll). */
+.page-dashboard .dashboard-main,
+.page-dashboard .dashboard-main.container,
+.dashboard-hero.card-elevated,
+.admin-table-section.dashboard-hero {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Header container must keep side inset (do not force width:100% edge-to-edge) */
+.page-dashboard .site-header > .container {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    padding-inline: max(12px, env(safe-area-inset-left, 0px))
+        max(12px, env(safe-area-inset-right, 0px));
 }
 
 .data-table {
-    width: 100%;
+    width: max-content;
+    min-width: 100%;
     border-collapse: collapse;
     font-size: 0.92rem;
+    table-layout: auto;
 }
 
 .data-table th,
@@ -966,7 +1048,10 @@ select:-webkit-autofill:focus {
     text-align: left;
     padding: 0.65rem 0.5rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    vertical-align: top;
+    vertical-align: middle;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
 }
 
 .data-table th {
@@ -981,48 +1066,97 @@ select:-webkit-autofill:focus {
     background: rgba(255, 255, 255, 0.02);
 }
 
+/* Mobile/tablet: keep real table + headers (no card stack). H-scroll in .table-wrap only. */
 @media (max-width: 720px) {
-    /* Turn data tables into stacked cards on small screens */
     .data-table,
     .data-table thead,
     .data-table tbody,
+    .data-table tr,
     .data-table th,
-    .data-table td,
-    .data-table tr {
-        display: block;
-        width: 100%;
+    .data-table td {
+        display: revert;
+    }
+
+    .data-table {
+        display: table;
+        width: max-content;
+        min-width: 640px;
     }
 
     .data-table thead {
-        display: none;
+        display: table-header-group;
     }
 
-    .data-table tbody tr {
-        margin-bottom: 0.85rem;
-        padding: 0.65rem 0.55rem;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        background: rgba(255, 255, 255, 0.01);
+    .data-table tbody {
+        display: table-row-group;
     }
 
+    .data-table tr {
+        display: table-row;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: transparent;
+        border-radius: 0;
+    }
+
+    .data-table th,
     .data-table td {
-        border-bottom: none;
-        padding: 0.4rem 0.2rem;
-        display: flex;
-        gap: 0.75rem;
-        align-items: flex-start;
+        display: table-cell;
+        padding: 0.6rem 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        white-space: nowrap;
+        vertical-align: middle;
     }
 
     .data-table td::before {
-        content: attr(data-label);
-        min-width: 7.5rem;
-        flex-shrink: 0;
-        margin-right: 0.25rem;
-        font-weight: 600;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        font-size: 0.78rem;
+        display: none !important;
+        content: none !important;
+    }
+
+    .table-wrap,
+    .data-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .dashboard-hero.card-elevated,
+    .admin-table-section.dashboard-hero {
+        overflow: visible;
+        max-width: 100%;
+    }
+
+    html,
+    body,
+    .page-dashboard,
+    .dashboard-main,
+    .container {
+        overflow-x: clip;
+        max-width: 100%;
+    }
+
+    /* Kill useless bottom empty scroll on admin table pages (mobile) */
+    .page-dashboard .dashboard-main,
+    .page-dashboard .dashboard-main.dashboard-main-wide,
+    .page-dashboard .dashboard-main.user-accounts-main-wide {
+        padding-bottom: 1rem;
+    }
+
+    .page-dashboard .site-footer {
+        margin-top: 0.75rem;
+        padding: 1rem 0 1.1rem;
+    }
+
+    .admin-table-section .back-link,
+    .admin-table-section .nav-button-group {
+        margin-top: 1rem;
+        margin-bottom: 0;
+    }
+
+    .admin-table-section.dashboard-hero {
+        padding-bottom: 1rem;
     }
 }
 
@@ -1067,6 +1201,26 @@ select:-webkit-autofill:focus {
     vertical-align: middle;
 }
 
+/* Student Search Books: days dropdown above Request/Reserve with clear gap */
+.borrow-action-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.borrow-action-form .input,
+.borrow-action-form select,
+.borrow-action-form .btn {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
 /* Student books search: full-width, no side margins to avoid horizontal overflow. */
 .student-books-search-form {
     display: flex;
@@ -1092,6 +1246,49 @@ select:-webkit-autofill:focus {
 .actions-cell .inline-action {
     display: inline;
     margin: 0 0.35rem 0.35rem 0;
+}
+
+/* Must beat .actions-cell .inline-action { display:inline } or flex gap never applies */
+.actions-cell .inline-action.renew-form,
+.actions-cell .inline-action.fine-action-form,
+.actions-cell .borrow-action-form,
+.actions-cell .status-inline-form.borrow-action-form {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 0.45rem !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.actions-cell .renew-form > .renew-select,
+.actions-cell .renew-form > .btn,
+.actions-cell .fine-action-form > .input,
+.actions-cell .fine-action-form > select,
+.actions-cell .fine-action-form > .btn,
+.actions-cell .borrow-action-form > .input,
+.actions-cell .borrow-action-form > select,
+.actions-cell .borrow-action-form > .btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+/* Modest fallback gap if parent breaks flex gap */
+.actions-cell .renew-form > .btn,
+.actions-cell .fine-action-form > .btn,
+.actions-cell .borrow-action-form > .btn {
+    margin-top: 0.45rem !important;
+}
+
+.actions-cell .fine-action-form > .input + .input,
+.actions-cell .fine-action-form > select + .input,
+.actions-cell .fine-action-form > .input + .btn,
+.actions-cell .fine-action-form > select + .btn {
+    margin-top: 0.45rem !important;
 }
 
 .actions-cell .reject-form {
@@ -1154,13 +1351,29 @@ select:-webkit-autofill:focus {
 }
 
 
+/* Pending registrations: one request = one row; H-scroll stays inside parent */
+.pending-registrations-table-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+    max-width: 100%;
+}
+
 .pending-registrations-table {
+    width: max-content;
     min-width: 980px;
+    table-layout: auto;
+    border-collapse: collapse;
 }
 
 .pending-registrations-table th,
 .pending-registrations-table td {
     padding: 0.75rem 0.7rem;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    vertical-align: middle;
 }
 
 .pending-registrations-table th:nth-child(1),
@@ -1171,20 +1384,12 @@ select:-webkit-autofill:focus {
 .pending-registrations-table th:nth-child(2),
 .pending-registrations-table td:nth-child(2) {
     min-width: 200px;
+    padding-right: 0.45rem;
 }
 
 .pending-registrations-table th:nth-child(3),
 .pending-registrations-table td:nth-child(3) {
     min-width: 240px;
-}
-
-.pending-registrations-table td:nth-child(2),
-.pending-registrations-table th:nth-child(2) {
-    padding-right: 0.45rem;
-}
-
-.pending-registrations-table td:nth-child(3),
-.pending-registrations-table th:nth-child(3) {
     padding-left: 0.45rem;
 }
 
@@ -1195,12 +1400,28 @@ select:-webkit-autofill:focus {
 
 .pending-registrations-table th:nth-child(5),
 .pending-registrations-table td:nth-child(5) {
-    min-width: 260px;
+    min-width: 280px;
 }
 
 .pending-registrations-table .pending-reason-input {
-    min-width: 240px;
-    max-width: 320px;
+    min-width: 160px;
+    max-width: 220px;
+    width: 180px;
+}
+
+.pending-registrations-table .actions-cell {
+    white-space: nowrap !important;
+}
+
+.pending-registrations-table .actions-cell .inline-action,
+.pending-registrations-table .actions-cell .reject-form {
+    display: inline-flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.4rem;
+    width: auto;
+    margin: 0 0.35rem 0 0;
+    vertical-align: middle;
 }
 
 .pending-registrations-table .date-time-gap {
@@ -1208,9 +1429,240 @@ select:-webkit-autofill:focus {
     width: 0.45rem;
 }
 
+/* Keep real table on mobile (no card stack); scroll inside wrap only */
+@media (max-width: 720px) {
+    .pending-registrations-table,
+    .pending-registrations-table thead,
+    .pending-registrations-table tbody,
+    .pending-registrations-table tr,
+    .pending-registrations-table th,
+    .pending-registrations-table td {
+        display: revert;
+    }
+
+    .pending-registrations-table {
+        display: table;
+        min-width: 920px;
+    }
+
+    .pending-registrations-table thead {
+        display: table-header-group;
+    }
+
+    .pending-registrations-table tbody {
+        display: table-row-group;
+    }
+
+    .pending-registrations-table tr {
+        display: table-row;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: transparent;
+    }
+
+    .pending-registrations-table th,
+    .pending-registrations-table td {
+        display: table-cell;
+        padding: 0.65rem 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        white-space: nowrap !important;
+    }
+
+    .pending-registrations-table td::before {
+        display: none !important;
+        content: none !important;
+    }
+
+    .pending-registrations-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        box-sizing: border-box;
+    }
+
+    .admin-table-section {
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+}
+
 .user-accounts-table .date-time-gap {
     display: inline-block;
     width: 0.45rem;
+}
+
+/* Admin All user accounts: one user = one horizontal row; scroll sideways as needed */
+.user-accounts-table-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+    max-width: 100%;
+}
+
+.user-accounts-table {
+    width: max-content;
+    min-width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+.user-accounts-table th,
+.user-accounts-table td {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    vertical-align: middle;
+}
+
+.user-accounts-table .hash-cell,
+.user-accounts-table .plain-password-cell,
+.user-accounts-table .review-notes-cell,
+.user-accounts-table .profile-path-cell {
+    max-width: none;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow: visible;
+}
+
+.user-accounts-table .actions-cell,
+.user-accounts-table .actions-cell-wide {
+    min-width: 12rem;
+    max-width: 18rem;
+    white-space: normal !important;
+    vertical-align: top;
+}
+
+.user-accounts-table .actions-cell .status-inline-form,
+.user-accounts-table .actions-cell .inline-action {
+    display: flex !important;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.4rem;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 0.45rem 0;
+}
+
+.user-accounts-table .actions-cell .btn,
+.user-accounts-table .actions-cell .input,
+.user-accounts-table .actions-cell select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.user-accounts-table .user-delete-btn {
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.user-accounts-table .btn-label-short {
+    display: none;
+}
+
+.user-accounts-table .status-inline-form {
+    flex-wrap: nowrap;
+    display: inline-flex;
+    gap: 0.5rem;
+    width: auto;
+}
+
+/* H-scroll only on table wrap — never on whole hero (avoids empty vertical scroll) */
+.user-accounts-table-wrap,
+.pending-registrations-table-wrap,
+.admin-table-section .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+}
+
+.admin-table-section.dashboard-hero {
+    max-width: 100%;
+    overflow: visible;
+}
+
+/* Keep as real table even on narrow screens (no card stack) */
+@media (max-width: 720px) {
+    .user-accounts-table,
+    .user-accounts-table thead,
+    .user-accounts-table tbody,
+    .user-accounts-table tr,
+    .user-accounts-table th,
+    .user-accounts-table td {
+        display: revert;
+    }
+
+    .user-accounts-table {
+        display: table;
+    }
+
+    .user-accounts-table thead {
+        display: table-header-group;
+    }
+
+    .user-accounts-table tbody {
+        display: table-row-group;
+    }
+
+    .user-accounts-table tr {
+        display: table-row;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: transparent;
+    }
+
+    .user-accounts-table th,
+    .user-accounts-table td {
+        display: table-cell;
+        padding: 0.65rem 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .user-accounts-table td::before {
+        display: none !important;
+        content: none !important;
+    }
+
+    .user-accounts-table .actions-cell,
+    .user-accounts-table .actions-cell-wide {
+        min-width: 9.5rem;
+        max-width: 11.5rem;
+        white-space: normal !important;
+    }
+
+    .user-accounts-table .btn-label-full {
+        display: none;
+    }
+
+    .user-accounts-table .btn-label-short {
+        display: inline;
+    }
+
+    .user-accounts-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        box-sizing: border-box;
+    }
+
+    .user-accounts-main-wide,
+    .admin-table-section {
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+        box-sizing: border-box;
+    }
 }
 
 /* Slightly reduce left/right padding on the user accounts page
@@ -1233,8 +1685,8 @@ select:-webkit-autofill:focus {
 
 .librarian-books-table th,
 .librarian-books-table td {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .librarian-books-table .actions-cell {
@@ -1254,10 +1706,8 @@ select:-webkit-autofill:focus {
 }
 
 .user-accounts-table .profile-path-cell {
-    white-space: normal;
-    word-break: break-all;
     line-height: 1.4;
-    min-width: 10rem;
+    min-width: 8rem;
 }
 
 .user-accounts-table .hash-cell {
@@ -1348,18 +1798,30 @@ tr.row-overdue td {
     background: rgba(240, 113, 120, 0.04);
 }
 
-/* Inline fine action form (notes input + button stacked) */
+/* Inline fine action form (status / notes / save stacked with clear gaps) */
 .fine-action-form {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    align-items: stretch;
+    gap: 0.45rem;
     min-width: 160px;
+    width: 100%;
+    max-width: 100%;
+}
+
+.fine-action-form .input,
+.fine-action-form select,
+.fine-action-form .btn {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
 }
 
 .fine-notes-input {
     font-size: 0.8rem;
-    padding: 0.35rem 0.55rem;
+    padding: 0.45rem 0.55rem;
     width: 100%;
+    max-width: 100% !important;
 }
 
 /* Monospace cell — copy ISBNs, record IDs */
@@ -1402,17 +1864,27 @@ tr.row-overdue td {
     border: 1px solid rgba(157, 176, 200, 0.3);
 }
 
-/* Renew form select */
+/* Renew form: days select then Renew button with clear gap */
 .renew-form {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    align-items: stretch;
+    gap: 0.45rem;
     min-width: 120px;
+    width: 100%;
+    max-width: 100%;
+}
+
+.renew-form .renew-select,
+.renew-form .btn {
+    width: 100%;
+    margin: 0 !important;
 }
 
 .renew-select {
-    font-size: 0.82rem;
-    padding: 0.3rem 0.5rem;
+    font-size: 0.88rem;
+    padding: 0.5rem 0.65rem;
+    min-height: 2.4rem;
     border-radius: 6px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: var(--surface);
@@ -1533,6 +2005,12 @@ canvas {
         position: static;
     }
 
+    .site-header > .container,
+    .page-dashboard .site-header > .container {
+        padding-inline: max(12px, env(safe-area-inset-left, 0px))
+            max(12px, env(safe-area-inset-right, 0px));
+    }
+
     .header-inner {
         align-items: stretch;
         gap: 0.75rem;
@@ -1555,12 +2033,34 @@ canvas {
     }
 
     .dashboard-hero-layout {
-        gap: 0.9rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.1rem;
+        width: 100%;
+        overflow-x: visible;
     }
 
     .dashboard-profile-slot {
         width: clamp(4.75rem, 22vw, 6.25rem);
         height: clamp(4.75rem, 22vw, 6.25rem);
+        align-self: flex-start;
+    }
+
+    .dashboard-hero-main {
+        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        text-align: left;
+        overflow-x: visible;
+    }
+
+    .dashboard-hero-main .lede,
+    .dashboard-hero-main .checklist,
+    .dashboard-hero-main h1,
+    .dashboard-hero-main .eyebrow {
+        max-width: 100%;
+        text-align: left;
     }
 
     .dashboard-actions .btn,
@@ -1569,15 +2069,27 @@ canvas {
     .actions-cell .inline-action,
     .actions-cell .status-inline-form,
     .actions-cell .reject-form,
-    .renew-form {
+    .renew-form,
+    .fine-action-form {
         width: 100%;
+    }
+
+    .student-dashboard-actions-grid .btn,
+    .librarian-dashboard-actions-grid .btn,
+    .admin-dashboard-actions-grid .btn,
+    .portal-primary-action,
+    .librarian-primary-action {
+        width: 100% !important;
+        max-width: 100%;
+        justify-self: stretch;
     }
 
     .dashboard-actions .btn,
     .actions-cell .btn,
     .status-inline-form .btn,
-    .renew-form .btn {
-        min-height: 2.4rem;
+    .renew-form .btn,
+    .fine-action-form .btn {
+        min-height: 2.5rem;
     }
 
     .status-inline-form,
@@ -1623,15 +2135,6 @@ canvas {
         font-size: 0.9rem;
     }
 
-    .data-table td {
-        gap: 0.45rem;
-    }
-
-    .data-table td::before {
-        min-width: 6.25rem;
-        font-size: 0.73rem;
-    }
-
     .btn,
     .btn-sm {
         padding: 0.55rem 0.7rem;
@@ -1664,8 +2167,10 @@ button, .btn, input, select, textarea { max-width: 100%; }
 /* Back to top — clear arrow head, responsive on all pages */
 #backToTop {
   position: fixed;
-  right: max(1rem, env(safe-area-inset-right, 0px));
-  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  /* Pin to visual viewport only — never to wide overflowing table layout */
+  inset: auto max(1rem, env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) auto;
+  left: auto;
+  top: auto;
   z-index: 1200;
   width: 48px;
   height: 48px;
@@ -1680,14 +2185,16 @@ button, .btn, input, select, textarea { max-width: 100%; }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(10px) scale(0.96);
+  transform: translate3d(0, 10px, 0) scale(0.96);
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background 0.2s ease;
+  /* Do not let this fixed control expand document scrollHeight */
+  contain: layout style;
 }
 #backToTop.visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 #backToTop:hover,
 #backToTop:focus-visible {
@@ -1718,4 +2225,456 @@ button, .btn, input, select, textarea { max-width: 100%; }
     width: 20px;
     height: 20px;
   }
+}
+
+/* ============================================================
+   Mobile nav + professional responsive polish
+   ============================================================ */
+
+.nav-toggle {
+  display: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  position: relative;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-bars::before { top: -6px; }
+.nav-toggle-bars::after { top: 6px; }
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars {
+  background: transparent;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.demo-banner {
+  border-top: 1px solid rgba(240, 198, 116, 0.25);
+  background: rgba(240, 198, 116, 0.12);
+  color: #ffe9b8;
+  font-size: 0.86rem;
+}
+
+.demo-banner-inner {
+  padding: 0.45rem 0;
+}
+
+.demo-accounts {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.demo-accounts-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.demo-accounts-sub {
+  margin: 0 0 1.15rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.demo-password {
+  color: var(--accent);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  white-space: nowrap;
+}
+
+.demo-account-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.demo-account-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.15rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.demo-account-role {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.demo-account-name {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.demo-account-blurb,
+.demo-account-email {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.demo-account-email {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.demo-account-email code {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.demo-fill-btn {
+  margin-top: auto;
+}
+
+/* Page never gets a horizontal scrollbar; overflow stays inside boxes. */
+html {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+.card-elevated,
+.dashboard-hero,
+.auth-card,
+.table-wrap,
+.fieldset,
+.report-card {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Critical: wide nowrap tables must not widen <body> / create empty bottom scroll */
+.page-dashboard main.dashboard-main {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.table-wrap,
+.data-table-wrap,
+.box-scroll-x {
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+  max-width: 100%;
+}
+
+.box-scroll-y {
+  overflow-y: auto;
+  max-height: min(70vh, 32rem);
+  -webkit-overflow-scrolling: touch;
+}
+
+.header-inner {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 900px) {
+  .demo-account-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .page-login .auth-card {
+    width: min(560px, 100%);
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    position: relative;
+    gap: 0.85rem;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    padding: 0.5rem 0 0.85rem;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-user-block {
+    align-items: flex-start;
+    text-align: left;
+    max-width: 100%;
+    gap: 0.3rem;
+  }
+
+  .inline-logout,
+  .inline-logout .btn {
+    width: 100%;
+  }
+
+  .actions-cell,
+  .actions-cell-wide {
+    min-width: 0 !important;
+    width: auto !important;
+  }
+
+  .librarian-borrow-requests-table .student-col {
+    min-width: 0;
+  }
+
+  .portal-primary-action,
+  .librarian-primary-action {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .dashboard-actions,
+  .student-dashboard-actions-grid,
+  .librarian-dashboard-actions-grid,
+  .admin-dashboard-actions-grid {
+    gap: 1.1rem;
+  }
+
+  .dashboard-main > .dashboard-hero {
+    margin-bottom: 1.75rem;
+  }
+
+  .dashboard-hero + .dashboard-hero {
+    margin-top: 0.35rem;
+  }
+
+  .admin-maintenance-actions {
+    flex-direction: column;
+    gap: 0.9rem;
+    width: 100%;
+  }
+
+  .admin-maintenance-actions .inline-action,
+  .admin-maintenance-actions .btn {
+    width: 100%;
+    margin-right: 0 !important;
+  }
+
+  .status-inline-form,
+  .renew-form,
+  .reject-form {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    max-width: 100%;
+  }
+
+  .status-inline-form .input,
+  .renew-form .input,
+  .renew-select {
+    width: 100%;
+  }
+
+  .dashboard-hero {
+    padding: 1.2rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-login .auth-card,
+  .page-register .auth-card {
+    padding: 1.25rem 0.95rem;
+  }
+
+  .demo-account-card {
+    padding: 1.05rem 0.95rem;
+    gap: 0.65rem;
+  }
+
+  .eyebrow {
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .lede {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .container {
+    width: min(100% - 1.5rem, 1100px);
+  }
+
+  .dashboard-actions .btn {
+    min-width: 0;
+  }
+}
+
+/* Landscape phones / foldables */
+@media (max-height: 480px) and (orientation: landscape) {
+  .auth-shell {
+    padding-block: 1rem;
+  }
+
+  .nav-links.is-open {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+
+/* Soft text wrap: break at words, not mid-character (unless forced). */
+.dashboard-hero h1,
+.auth-title,
+.lede,
+.breadcrumb,
+.muted-note,
+.student-name,
+.demo-account-name,
+.demo-account-blurb {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.cell-mono,
+.student-id-cell,
+.registered-user-id,
+.user-accounts-table .hash-cell,
+.user-accounts-table .profile-path-cell {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Image / media overflow: keep page clean; scroll inside the box. */
+.media-fit-scroll,
+.dashboard-hero,
+.profile-picture-preview,
+.profile-path-cell {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.dashboard-hero-layout {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+}
+
+.fine-receipt-line,
+.fine-waive-block {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fine-receipt-line:last-child,
+.fine-waive-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.dashboard-profile-slot,
+.header-avatar-slot,
+.profile-picture-preview {
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.dashboard-avatar,
+.header-avatar,
+.profile-picture-preview img {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Wide image / path / preview panels get an in-box H-scroll slider. */
+.media-fit-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+
+.media-fit-scroll img {
+  display: block;
+  max-height: min(70vh, 28rem);
+  width: auto;
+  max-width: none;
+  height: auto;
+}
+
+.user-accounts-table .profile-path-cell {
+  white-space: nowrap !important;
+  word-break: normal !important;
+  max-width: none;
+  overflow: visible;
 }

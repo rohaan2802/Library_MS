@@ -12,6 +12,7 @@
 
     <div th:if="${flashSuccess}" class="alert alert-success" role="status" th:text="${flashSuccess}">OK</div>
     <div th:if="${flashError}" class="alert alert-error" role="alert" th:text="${flashError}">Error</div>
+    <div th:if="${flashWarn}" class="alert alert-warn" role="status" th:text="${flashWarn}">Warn</div>
 
     <section class="dashboard-hero card-elevated">
         <p class="eyebrow">Circulation</p>
@@ -55,7 +56,7 @@
                         <div th:if="${loan.originalDueDate != null}" class="muted-note"
                              th:text="'Original due: ' + ${loan.originalDueDate}">Original</div>
                     </td>
-                    <td class="actions-cell">
+                    <td class="actions-cell" data-label="Renew">
                         <th:block th:if="${canRenewMap[loan.recordId]}">
                             <form class="inline-action renew-form"
                                   th:action="@{/student/my-loans/{id}/renew(id=${loan.recordId})}"
@@ -66,7 +67,7 @@
                                             th:value="${days}"
                                             th:text="${days + ' days'}">14 days</option>
                                 </select>
-                                <button type="submit" class="btn btn-primary btn-sm" style="margin-top:0.35rem;">Renew</button>
+                                <button type="submit" class="btn btn-primary btn-sm">Renew</button>
                             </form>
                         </th:block>
                         <span th:if="${!canRenewMap[loan.recordId]}"

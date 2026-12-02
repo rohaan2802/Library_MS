@@ -12,6 +12,7 @@
 
     <div th:if="${flashSuccess}" class="alert alert-success" role="status" th:text="${flashSuccess}">Saved</div>
     <div th:if="${flashError}" class="alert alert-error" role="alert" th:text="${flashError}">Error</div>
+    <div th:if="${flashWarn}" class="alert alert-warn" role="status" th:text="${flashWarn}">Warn</div>
 
     <section class="dashboard-hero card-elevated admin-table-section">
         <h1>All user accounts</h1>
@@ -101,7 +102,10 @@
                             <form class="inline-action" th:action="@{/admin/users/{id}/delete(id=${u.userId})}" method="post"
                                   onsubmit="return confirm('Permanently delete this user and all related data from the database? This cannot be undone.');">
                                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                                <button type="submit" class="btn btn-outline btn-sm btn-danger-ghost">Delete permanently</button>
+                                <button type="submit" class="btn btn-outline btn-sm btn-danger-ghost user-delete-btn">
+                                    <span class="btn-label-full">Delete permanently</span>
+                                    <span class="btn-label-short">Delete</span>
+                                </button>
                             </form>
                         </th:block>
                     </td>

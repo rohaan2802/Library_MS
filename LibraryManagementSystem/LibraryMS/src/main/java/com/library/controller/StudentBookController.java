@@ -1,5 +1,7 @@
 package com.library.controller;
 
+import com.library.demo.DemoCatalog;
+import com.library.demo.DemoMode;
 import com.library.exception.BusinessRuleException;
 import com.library.messages.UserFacingMessages;
 import com.library.security.LibraryUserDetails;
@@ -20,16 +22,23 @@ public class StudentBookController {
 
     private final BookService bookService;
     private final BorrowRequestService borrowRequestService;
+    private final DemoCatalog demoCatalog;
 
-    public StudentBookController(BookService bookService, BorrowRequestService borrowRequestService) {
+    public StudentBookController(
+            BookService bookService, BorrowRequestService borrowRequestService, DemoCatalog demoCatalog) {
         this.bookService = bookService;
         this.borrowRequestService = borrowRequestService;
+        this.demoCatalog = demoCatalog;
     }
 
     @GetMapping
-    public String search(@RequestParam(value = "q", required = false) String query, Model model) {
+    public String search(
+            @RequestParam(value = "q", required = false) String query,
+            @AuthenticationPrincipal LibraryUserDetails principal,
+            Model model) {
         model.addAttribute("query", query);
-        model.addAttribute("books", bookService.search(query));
+        model.addAttribute(
+                "books", DemoMode.isDemo(principal) ? demoCatalog.books(query) : bookService.search(query));
         return "student/books";
     }
 
@@ -39,6 +48,9 @@ public class StudentBookController {
             @RequestParam(value = "durationDays", defaultValue = "14") Integer durationDays,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/student/books";
+        }
         try {
             borrowRequestService.createPendingRequest(principal.getUserId(), bookId, durationDays);
             redirectAttributes.addFlashAttribute("flashSuccess", "Borrow request submitted.");
@@ -48,7 +60,6 @@ public class StudentBookController {
                 redirectAttributes.addFlashAttribute(
                         "flashWarn", msg.substring("BORROW_LIMIT:".length()));
             } else if (msg != null && msg.toLowerCase().contains("currently unavailable")) {
-                // Booking unavailable: show as warning, not error.
                 redirectAttributes.addFlashAttribute("flashWarn", UserFacingMessages.orGeneric(msg));
             } else {
                 redirectAttributes.addFlashAttribute("flashError", UserFacingMessages.orGeneric(msg));

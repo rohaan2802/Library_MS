@@ -1,9 +1,11 @@
 package com.library.controller;
 
+import com.library.demo.DemoMode;
 import com.library.exception.BusinessRuleException;
 import com.library.messages.UserFacingMessages;
 import com.library.security.LibraryUserDetails;
 import com.library.service.RegistrationApprovalService;
+import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -27,7 +29,9 @@ public class AdminRegistrationController {
     @GetMapping("/pending")
     public String pending(Model model, @AuthenticationPrincipal LibraryUserDetails principal) {
         model.addAttribute("userEmail", principal.getUsername());
-        model.addAttribute("requests", registrationApprovalService.listPending());
+        model.addAttribute(
+                "requests",
+                DemoMode.isDemo(principal) ? List.of() : registrationApprovalService.listPending());
         return "admin/registrations-pending";
     }
 
@@ -36,6 +40,9 @@ public class AdminRegistrationController {
             @PathVariable String requestId,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/admin/registrations/pending";
+        }
         try {
             registrationApprovalService.approve(requestId, principal.getUserId());
             redirectAttributes.addFlashAttribute(
@@ -52,6 +59,9 @@ public class AdminRegistrationController {
             @RequestParam(value = "reason", required = false) String reason,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/admin/registrations/pending";
+        }
         try {
             registrationApprovalService.reject(requestId, principal.getUserId(), reason);
             redirectAttributes.addFlashAttribute(

@@ -50,7 +50,7 @@
                     </td>
                     <td class="actions-cell" data-label="Borrow">
                         <th:block th:if="${book.availableCopies > 0}">
-                            <form class="status-inline-form" th:action="@{/student/books/request}" method="post">
+                            <form class="status-inline-form borrow-action-form" th:action="@{/student/books/request}" method="post">
                                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
                                 <input type="hidden" name="bookId" th:value="${book.bookId}"/>
                                 <select class="input input-sm" name="durationDays">
@@ -65,7 +65,7 @@
                             </form>
                         </th:block>
                         <th:block th:if="${book.availableCopies <= 0}">
-                            <form class="status-inline-form" th:action="@{/student/reservations}" method="post">
+                            <form class="status-inline-form borrow-action-form" th:action="@{/student/reservations}" method="post">
                                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
                                 <input type="hidden" name="bookId" th:value="${book.bookId}"/>
                                 <select class="input input-sm" name="durationDays">

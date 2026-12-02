@@ -1,12 +1,16 @@
 package com.library.controller;
 
+import com.library.demo.DemoCatalog;
+import com.library.demo.DemoMode;
 import com.library.dto.BookForm;
 import com.library.exception.BusinessRuleException;
 import com.library.messages.UserFacingMessages;
+import com.library.security.LibraryUserDetails;
 import com.library.service.BookService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -23,14 +27,16 @@ public class LibrarianBookController {
 
     private static final Logger log = LoggerFactory.getLogger(LibrarianBookController.class);
     private final BookService bookService;
+    private final DemoCatalog demoCatalog;
 
-    public LibrarianBookController(BookService bookService) {
+    public LibrarianBookController(BookService bookService, DemoCatalog demoCatalog) {
         this.bookService = bookService;
+        this.demoCatalog = demoCatalog;
     }
 
     @GetMapping
-    public String list(Model model) {
-        model.addAttribute("books", bookService.listAll());
+    public String list(@AuthenticationPrincipal LibraryUserDetails principal, Model model) {
+        model.addAttribute("books", DemoMode.isDemo(principal) ? demoCatalog.allBooks() : bookService.listAll());
         if (!model.containsAttribute("bookForm")) {
             BookForm form = new BookForm();
             form.setTotalCopies(1);
@@ -46,7 +52,11 @@ public class LibrarianBookController {
             @Valid @ModelAttribute("bookForm") BookForm bookForm,
             BindingResult bindingResult,
             Model model,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/books";
+        }
         if (bindingResult.hasErrors()) {
             model.addAttribute("books", bookService.listAll());
             return "librarian/books";
@@ -68,7 +78,14 @@ public class LibrarianBookController {
     }
 
     @GetMapping("/{bookId}/edit")
-    public String editForm(@PathVariable String bookId, Model model) {
+    public String editForm(
+            @PathVariable String bookId,
+            @AuthenticationPrincipal LibraryUserDetails principal,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/books";
+        }
         var book = bookService.findByIdOrThrow(bookId);
         BookForm form = new BookForm();
         form.setTitle(book.getTitle());
@@ -88,7 +105,11 @@ public class LibrarianBookController {
             @Valid @ModelAttribute("bookForm") BookForm bookForm,
             BindingResult bindingResult,
             Model model,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/books";
+        }
         if (bindingResult.hasErrors()) {
             model.addAttribute("bookId", bookId);
             return "librarian/book-edit";
@@ -110,7 +131,13 @@ public class LibrarianBookController {
     }
 
     @PostMapping("/{bookId}/delete")
-    public String delete(@PathVariable String bookId, RedirectAttributes redirectAttributes) {
+    public String delete(
+            @PathVariable String bookId,
+            @AuthenticationPrincipal LibraryUserDetails principal,
+            RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/books";
+        }
         try {
             bookService.delete(bookId);
             redirectAttributes.addFlashAttribute(

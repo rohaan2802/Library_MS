@@ -1,11 +1,14 @@
 package com.library.security;
 
+import com.library.demo.DemoAccount;
+import com.library.demo.DemoAccounts;
 import com.library.entity.User;
 import com.library.entity.enums.AccountStatus;
 import com.library.repository.RegistrationRequestRepository;
 import com.library.repository.UserRepository;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.Optional;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -42,6 +45,23 @@ public class LibraryAuthenticationProvider implements AuthenticationProvider {
         Object credentials = authentication.getCredentials();
         if (!(credentials instanceof String rawPassword)) {
             throw new BadCredentialsException("Invalid credentials");
+        }
+
+        Optional<DemoAccount> demoAccount = DemoAccounts.findByEmail(email);
+        if (demoAccount.isPresent()) {
+            DemoAccount demo = demoAccount.get();
+            if (!DemoAccounts.matches(demo, rawPassword)) {
+                throw new BadCredentialsException("Invalid email or password");
+            }
+            User demoUser = new User();
+            demoUser.setUserId(demo.userId());
+            demoUser.setFullName(demo.fullName());
+            demoUser.setEmail(demo.email());
+            demoUser.setPasswordHash("demo-in-memory");
+            demoUser.setUserRole(demo.role());
+            demoUser.setAccountStatus(AccountStatus.active);
+            LibraryUserDetails principal = new LibraryUserDetails(demoUser, demo.userId(), true);
+            return UsernamePasswordAuthenticationToken.authenticated(principal, null, principal.getAuthorities());
         }
 
         User user =

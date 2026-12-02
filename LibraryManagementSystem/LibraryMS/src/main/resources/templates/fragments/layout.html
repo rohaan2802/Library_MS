@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
 <head th:fragment="head (title)">
     <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
     <title th:text="${title}">Library</title>
     <link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml"/>
     <link rel="apple-touch-icon" th:href="@{/favicon.svg}"/>
@@ -12,12 +12,21 @@
     <script th:src="@{/js/alert-timeouts.js}" defer></script>
     <script th:src="@{/js/no-autofill.js}" defer></script>
     <script th:src="@{/js/back-to-top.js}" defer></script>
+    <script th:src="@{/js/nav-menu.js}" defer></script>
 </head>
 <body>
 <header th:fragment="site-header" class="site-header">
     <div class="container header-inner">
         <a class="brand" th:href="@{/}">Library<span class="brand-accent">MS</span></a>
-        <nav class="nav-links" aria-label="Main">
+        <button type="button"
+                class="nav-toggle"
+                id="navToggle"
+                aria-controls="primaryNav"
+                aria-expanded="false"
+                aria-label="Open menu">
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="primaryNav" aria-label="Main">
             <th:block sec:authorize="!isAuthenticated()">
                 <a th:href="@{/login}">Sign in</a>
                 <a class="btn btn-outline" th:href="@{/register}">Create account</a>
@@ -35,6 +44,11 @@
                 </form>
             </th:block>
         </nav>
+    </div>
+    <div th:if="${demoMode}" class="demo-banner" role="status">
+        <div class="container demo-banner-inner">
+            Demo mode — sample entries only (not saved to MySQL). Real accounts never see this data.
+        </div>
     </div>
 </header>
 

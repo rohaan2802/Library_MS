@@ -24,7 +24,9 @@ public class LibraryLoginSuccessHandler implements AuthenticationSuccessHandler 
             HttpServletRequest request, HttpServletResponse response, Authentication authentication)
             throws IOException, ServletException {
         LibraryUserDetails principal = (LibraryUserDetails) authentication.getPrincipal();
-        userService.recordSuccessfulLogin(principal.getUserId());
+        if (!principal.isDemo()) {
+            userService.recordSuccessfulLogin(principal.getUserId());
+        }
 
         String target = "/student/dashboard";
         for (GrantedAuthority ga : authentication.getAuthorities()) {

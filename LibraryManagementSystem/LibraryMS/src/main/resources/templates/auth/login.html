@@ -63,6 +63,28 @@
             <button type="submit" class="btn btn-primary btn-block">Sign in</button>
         </form>
 
+        <section class="demo-accounts" aria-labelledby="demo-accounts-title">
+            <h2 id="demo-accounts-title" class="demo-accounts-title">Demo accounts</h2>
+            <p class="demo-accounts-sub">
+                Try the portal with sample data. Shared password:
+                <code class="demo-password" th:text="${demoPassword}">Demo@1234</code>
+                — demo rows are in-memory only and never mix with real MySQL accounts.
+            </p>
+            <div class="demo-account-grid">
+                <article class="demo-account-card" th:each="demo : ${demoAccounts}">
+                    <p class="demo-account-role" th:text="${demo.displayRoleLabel}">Student</p>
+                    <h3 class="demo-account-name" th:text="${demo.fullName}">Demo name</h3>
+                    <p class="demo-account-blurb" th:text="${demo.blurb}">Description</p>
+                    <p class="demo-account-email"><span>Email</span> <code th:text="${demo.email}">email</code></p>
+                    <button type="button"
+                            class="btn btn-outline btn-block demo-fill-btn"
+                            th:attr="data-demo-email=${demo.email},data-demo-password=${demoPassword}">
+                        Use this demo account
+                    </button>
+                </article>
+            </div>
+        </section>
+
         <p class="auth-switch">
             No account yet?
             <a th:href="@{/register}">Register</a>
@@ -72,5 +94,21 @@
 
 <footer th:replace="~{fragments/layout :: site-footer}"></footer>
 <script th:src="@{/js/auth.js}" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.demo-fill-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var email = document.getElementById('email');
+      var password = document.getElementById('password');
+      if (email) email.value = btn.getAttribute('data-demo-email') || '';
+      if (password) {
+        password.value = btn.getAttribute('data-demo-password') || '';
+        password.type = 'password';
+      }
+      if (email) email.focus();
+    });
+  });
+});
+</script>
 </body>
 </html>

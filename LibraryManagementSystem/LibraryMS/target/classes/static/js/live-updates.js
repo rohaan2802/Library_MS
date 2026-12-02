@@ -142,10 +142,17 @@
                 requestAnimationFrame(() => restoreHorizontalScrollPositions(nextMain, tableWrapScrollPositions));
             }
 
-            const currentHeader = document.querySelector(".site-header");
-            const nextHeader = nextDoc.querySelector(".site-header");
-            if (currentHeader && nextHeader && currentHeader.innerHTML !== nextHeader.innerHTML) {
-                currentHeader.replaceWith(nextHeader);
+            // Do not replace the whole header: it wipes the mobile menu button listeners
+            // and causes the hamburger to stop working (or lag) after the first poll.
+            const currentUserName = document.querySelector(".site-header .nav-user-name");
+            const nextUserName = nextDoc.querySelector(".site-header .nav-user-name");
+            if (currentUserName && nextUserName && currentUserName.textContent !== nextUserName.textContent) {
+                currentUserName.textContent = nextUserName.textContent;
+            }
+            const currentUserEmail = document.querySelector(".site-header .nav-user-email");
+            const nextUserEmail = nextDoc.querySelector(".site-header .nav-user-email");
+            if (currentUserEmail && nextUserEmail && currentUserEmail.textContent !== nextUserEmail.textContent) {
+                currentUserEmail.textContent = nextUserEmail.textContent;
             }
 
             const currentFooter = document.querySelector(".site-footer");

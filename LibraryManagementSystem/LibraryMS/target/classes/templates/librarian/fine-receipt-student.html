@@ -4,6 +4,8 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title th:text="${receiptFileName}">Student receipt</title>
+    <link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml"/>
+    <link rel="apple-touch-icon" th:href="@{/favicon.svg}"/>
     <style>
         body { font-family: Arial, sans-serif; margin: 0; background: #f6f8fb; color: #1f2937; }
         .receipt-wrap { max-width: 900px; margin: 2rem auto; background: #fff; border: 1px solid #dbe2ea; border-radius: 10px; padding: 0.9rem; box-sizing: border-box; }
@@ -33,7 +35,18 @@
         #backToTop { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: max(1rem, env(safe-area-inset-bottom, 0px)); z-index: 1200; width: 48px; height: 48px; border: 1px solid #dbe2ea; border-radius: 999px; background: linear-gradient(160deg, #5eb3f6, #3d9ae8); color: #fff; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18); display: grid; place-items: center; cursor: pointer; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px) scale(0.96); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
         #backToTop.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
         #backToTop svg { width: 22px; height: 22px; display: block; }
-        @media (max-width: 768px) { #backToTop { width: 44px; height: 44px; } }
+        @media (max-width: 768px) {
+            html, body { max-width: 100%; overflow-x: hidden; }
+            .receipt-wrap { margin: 0.75rem; padding: 0.85rem; width: auto; max-width: calc(100% - 1.5rem); }
+            .brand-bar, .top-row { flex-direction: column; align-items: flex-start; gap: 0.65rem; }
+            .grid, .signature-grid { grid-template-columns: 1fr; }
+            .stamp { transform: none; align-self: flex-start; }
+            .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .lines { min-width: 520px; }
+            .summary-row { gap: 0.75rem; }
+            .value { overflow-wrap: break-word; word-break: break-word; }
+            #backToTop { width: 44px; height: 44px; }
+        }
         @media print {
             #backToTop { display: none !important; }
             body { background: #fff; }
@@ -91,6 +104,7 @@
         </div>
     </section>
 
+    <div class="table-scroll">
     <table class="lines">
         <thead>
         <tr>
@@ -113,6 +127,7 @@
         </tr>
         </tbody>
     </table>
+    </div>
 
     <section class="summary">
         <div class="summary-row">

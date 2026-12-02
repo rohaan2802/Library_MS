@@ -1,5 +1,7 @@
 package com.library.controller;
 
+import com.library.demo.DemoCatalog;
+import com.library.demo.DemoMode;
 import com.library.dto.StudentUnpaidReceiptRow;
 import com.library.entity.Fine;
 import com.library.entity.enums.FineStatus;
@@ -27,9 +29,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class LibrarianFineController {
 
     private final FineService fineService;
+    private final DemoCatalog demoCatalog;
 
-    public LibrarianFineController(FineService fineService) {
+    public LibrarianFineController(FineService fineService, DemoCatalog demoCatalog) {
         this.fineService = fineService;
+        this.demoCatalog = demoCatalog;
     }
 
     /**
@@ -40,9 +44,17 @@ public class LibrarianFineController {
     @GetMapping("/librarian/fines")
     public String listFines(
             @RequestParam(name = "filter", defaultValue = "unpaid") String filter,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             Model model) {
-        model.addAttribute("fines", fineService.listFinesByFilter(filter));
-        List<Fine> unpaid = fineService.listFinesByFilter("unpaid");
+        List<Fine> fines =
+                DemoMode.isDemo(principal)
+                        ? demoCatalog.finesByFilter(filter)
+                        : fineService.listFinesByFilter(filter);
+        model.addAttribute("fines", fines);
+        List<Fine> unpaid =
+                DemoMode.isDemo(principal)
+                        ? demoCatalog.finesByFilter("unpaid")
+                        : fineService.listFinesByFilter("unpaid");
         Map<String, List<Fine>> byStudent =
                 unpaid.stream().collect(Collectors.groupingBy(f -> f.getStudent().getUserId()));
         List<StudentUnpaidReceiptRow> studentReceiptRows = new ArrayList<>();
@@ -73,7 +85,11 @@ public class LibrarianFineController {
         }
         studentReceiptRows.sort(Comparator.comparing(StudentUnpaidReceiptRow::fullName, String.CASE_INSENSITIVE_ORDER));
         model.addAttribute("studentUnpaidReceiptRows", studentReceiptRows);
-        model.addAttribute("liveOverdueLoans", fineService.listLiveOverdueLoans());
+        model.addAttribute(
+                "liveOverdueLoans",
+                DemoMode.isDemo(principal)
+                        ? demoCatalog.overdueLoans()
+                        : fineService.listLiveOverdueLoans());
         model.addAttribute("today", LocalDate.now());
         model.addAttribute("filter", normalizeFilter(filter));
         model.addAttribute("FineStatus", FineStatus.class); // expose enum to template
@@ -87,6 +103,9 @@ public class LibrarianFineController {
             @RequestParam(name = "notes", required = false) String notes,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/fines?filter=unpaid";
+        }
         try {
             fineService.updateStatus(fineId, status, principal.getUserId(), notes, null);
             redirectAttributes.addFlashAttribute("flashSuccess", "Fine status updated.");
@@ -101,7 +120,11 @@ public class LibrarianFineController {
     public String updateWaivedAdjustment(
             @PathVariable String fineId,
             @RequestParam(name = "waivedAdjustment", required = false) BigDecimal waivedAdjustment,
+            @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/librarian/fines?filter=unpaid";
+        }
         try {
             fineService.updateWaivedAdjustment(fineId, waivedAdjustment);
             redirectAttributes.addFlashAttribute("flashSuccess", "Waived adjustment updated.");
@@ -121,8 +144,16 @@ public class LibrarianFineController {
 
     @GetMapping("/librarian/fines/receipt/student/{studentUserId}")
     public String viewStudentReceipt(
-            @PathVariable String studentUserId, Model model, RedirectAttributes redirectAttributes) {
-        List<Fine> lines = fineService.listUnpaidWithDetailsForStudent(studentUserId);
+            @PathVariable String studentUserId,
+            @AuthenticationPrincipal LibraryUserDetails principal,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+        List<Fine> lines =
+                DemoMode.isDemo(principal)
+                        ? demoCatalog.finesByFilter("unpaid").stream()
+                                .filter(f -> studentUserId.equals(f.getStudent().getUserId()))
+                                .toList()
+                        : fineService.listUnpaidWithDetailsForStudent(studentUserId);
         if (lines.isEmpty()) {
             redirectAttributes.addFlashAttribute("flashError", "No unpaid fines for this student.");
             return "redirect:/librarian/fines?filter=unpaid";

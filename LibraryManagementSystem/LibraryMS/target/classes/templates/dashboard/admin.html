@@ -6,6 +6,7 @@
 <main class="container dashboard-main">
     <div th:if="${flashSuccess}" class="alert alert-success" role="status" th:text="${flashSuccess}">OK</div>
     <div th:if="${flashError}" class="alert alert-error" role="alert" th:text="${flashError}">Error</div>
+    <div th:if="${flashWarn}" class="alert alert-warn" role="status" th:text="${flashWarn}">Warn</div>
 
     <section class="dashboard-hero card-elevated">
         <div class="dashboard-hero-layout">
@@ -34,7 +35,7 @@
                         </form>
                     </div>
                 </div>
-                <h1>Welcome to the admin workspace</h1>
+                <h1>Welcome to the Admin workspace</h1>
                 <div class="admin-identity-row">
                     <p class="lede"><strong sec:authentication="principal.fullName">Admin</strong>
                         <span class="lede-email">(<!--email_off--><span sec:authentication="name">email</span><!--/email_off-->)</span></p>

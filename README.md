@@ -1,333 +1,297 @@
-# Library Management System (LibraryMS)
+<div align="center">
 
-Full-stack web application for managing a university-style library with role-based portals for **Admin**, **Librarian**, and **Student**.
+# Library_MS
 
-This project is built with:
-- Java 17
-- Spring Boot 3.5.x
-- Spring MVC + Thymeleaf
-- Spring Security (session-based auth)
-- Spring Data JPA / Hibernate
-- MySQL 8
-- Vanilla JavaScript + shared CSS (`app.css`)
+**Multi-role Library Management System (Admin · Librarian · Student) — Java 17, Spring Boot, Thymeleaf, Spring Security, MySQL — with SnapDeploy live demo and a recruiter Pages site.**
+
+[![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://github.com/rohaan2802/Library_MS)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://github.com/rohaan2802/Library_MS)
+[![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://github.com/rohaan2802/Library_MS)
+[![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://github.com/rohaan2802/Library_MS)
+[![Spring Security](https://img.shields.io/badge/Spring%20Security-Session-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)](https://github.com/rohaan2802/Library_MS)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-SnapDeploy-0F4C81?style=for-the-badge&logo=googlecloud&logoColor=white)](https://libraryms.containers.snapdeploy.app)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Site-222?style=for-the-badge&logo=githubpages&logoColor=white)](https://rohaan2802.github.io/Library_MS/)
+[![Responsive](https://img.shields.io/badge/UI-Responsive-0F766E?style=for-the-badge&logo=css3&logoColor=white)](https://github.com/rohaan2802/Library_MS)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+
+</div>
 
 ---
 
-## Hosting
+## Live Links
 
-- **App:** SnapDeploy (Spring Boot container) — keep as-is  
-- **Database:** Alwaysdata MySQL — `rohaan2802_libraryms`  
-- Import dump (Desktop): `libraryms-alwaysdata.sql`
+| What | Link |
+|------|------|
+| Live application (SnapDeploy) | [https://libraryms.containers.snapdeploy.app](https://libraryms.containers.snapdeploy.app) |
+| Repository | [https://github.com/rohaan2802/Library_MS](https://github.com/rohaan2802/Library_MS) |
+| GitHub Pages | [https://rohaan2802.github.io/Library_MS/](https://rohaan2802.github.io/Library_MS/) |
 
-Alwaysdata MySQL stays online (no sleep). Enable **Databases → Remote access** so SnapDeploy can connect from outside.
+---
 
-### SnapDeploy environment variables (Alwaysdata MySQL)
+## Table of Contents
 
-Set the DB trio (password = Alwaysdata MySQL / account password). Leave other vars as they are unless noted:
+1. [Live Links](#live-links)
+2. [Overview](#overview)
+3. [Feature Highlights](#feature-highlights)
+4. [What's Inside](#whats-inside)
+5. [Project Breakdown](#project-breakdown)
+6. [Folder Structure](#folder-structure)
+7. [Setup & Local Demo](#setup--local-demo)
+8. [Results & Verification](#results--verification)
+9. [Limitations](#limitations)
+10. [Screenshots](#screenshots)
+11. [About the Author](#about-the-author)
 
-```text
-SPRING_DATASOURCE_URL=jdbc:mysql://mysql-rohaan2802.alwaysdata.net:3306/rohaan2802_libraryms?serverTimezone=UTC&characterEncoding=utf8&allowPublicKeyRetrieval=true
-SPRING_DATASOURCE_USERNAME=rohaan2802
-SPRING_DATASOURCE_PASSWORD=<alwaysdata-mysql-password>
+---
+
+## Overview
+
+Library_MS is a campus-style library portal. Students browse and request titles, librarians run circulation (issue/return, fines, reservations), and admins approve registrations and read operational reports.
+
+**Stack:** Java 17 · Spring Boot 3.5 · Spring MVC + Thymeleaf · Spring Security (session auth) · Spring Data JPA / Hibernate · MySQL 8 · responsive shared CSS/JS.
+
+**Demo design:** three named demo accounts on the login page share password `Demo@1234`. Their sample catalog/loan/fine rows stay **in memory only** and never write into MySQL or appear for real signed-in users.
+
+**Inputs:** datasource settings in `LibraryManagementSystem/LibraryMS/src/main/resources/application.properties` (or cloud env vars), optional SQL under app `docs/` / `DB_BackUP/`, and role actions in the UI.
+
+**Methods:** controllers + services enforce borrowing rules, reservation queues, fine status changes, receipts, and report aggregates; live-updates JS refreshes status while pausing during active interaction.
+
+**Outputs:** role dashboards/tables, receipts, admin reports, SnapDeploy live site, and 24 framed figures in `assets/screenshots/` (1440×900) with matching `assets/thumbs/` previews (960×600) used by both this README and the Pages gallery.
+
+---
+
+## Feature Highlights
+
+- Role-based Student / Librarian / Admin portals
+- Catalog search, borrow requests, issue/return, undo-return, renewals
+- Reservation queue with fulfill / cancel flows
+- Fine lifecycle, adjustments, and receipts
+- Admin user management, pending registrations, and reports
+- In-memory demo accounts for safe recruiter walkthroughs
+- Responsive tables (parent horizontal scroll on mobile)
+- `run.bat` / `run-local.ps1` local launcher that opens the browser
+
+---
+
+## What's Inside
+
+| Section | Folder | Contents |
+|---------|--------|----------|
+| Application | [`LibraryManagementSystem/LibraryMS`](LibraryManagementSystem/LibraryMS) | Maintained Maven project (`pom.xml`), Java sources (including `com.library.demo`), templates, static assets, tests |
+| Schema & QA | [`LibraryManagementSystem/LibraryMS/docs`](LibraryManagementSystem/LibraryMS/docs) | SQL schema, ERD images, testing / QA documents |
+| DB backup | [`LibraryManagementSystem/DB_BackUP`](LibraryManagementSystem/DB_BackUP) | MySQL dump for restore |
+| Final report | [`Final_Project_Report`](Final_Project_Report) | `FinalReport.pdf` |
+| Pages site | [`index.html`](index.html), [`assets/`](assets) | Recruiter webpage, CSS/JS, screenshots |
+| Local run | [`run.bat`](run.bat), [`run-local.ps1`](run-local.ps1) | Starts the app and opens the default browser |
+| Deploy stubs | root `Dockerfile`, `render.yaml`, `docker-entrypoint.sh` | Container / host helpers |
+
+---
+
+## Project Breakdown
+
+### Student portal
+Search books, borrow requests, my loans (renew), reservations, fines — `demo.student@library.demo`.
+
+### Librarian portal
+Catalog management, borrow approvals, active loans (return / undo), fines desk + receipts, reservation fulfillment — `demo.librarian@library.demo`.
+
+### Admin portal
+Pending registrations, all users, reports (fines, overdue, issued, activity) — `demo.admin@library.demo`.
+
+---
+
+## Folder Structure
+
+```
+Library_MS/
+├── LibraryManagementSystem/
+│   ├── LibraryMS/                 # Spring Boot app (pom.xml)
+│   │   ├── src/main/java/
+│   │   ├── src/main/resources/
+│   │   ├── src/test/java/
+│   │   ├── docs/
+│   │   └── pom.xml
+│   └── DB_BackUP/
+├── Final_Project_Report/
+│   └── FinalReport.pdf
+├── assets/
+│   ├── css/style.css
+│   ├── js/main.js
+│   ├── screenshots/               # 24 × 1440×900
+│   └── thumbs/                    # 24 × 960×600
+├── docs/
+├── index.html
+├── run.bat
+├── run-local.ps1
+└── README.md
 ```
 
-Keep (if already set):
-
-```text
-SPRING_PROFILES_ACTIVE=cloud
-SERVER_PORT=8080
-APP_BROWSER_OPEN_ON_START=false
-COOKIE_SECURE=true
-THYMELEAF_CACHE=true
-HIKARI_MAX_POOL=2
-TOMCAT_MAX_THREADS=20
-APP_UPLOAD_DIR=/app/uploads/profile-pictures
-APP_BACKUP_DIR=/app/backup
-```
-
-Never commit database passwords or encryption secrets to the repository.
-
-## Demo Screenshots
-
-Original Admin, Librarian, and Student dashboard screenshots will be added here from the authenticated live application.
-## Quick Overview
-
-### Project Description
-
-LibraryMS is a multi-role web application that handles the full library lifecycle: registration and approval, catalog/inventory control, borrow/return workflows, reservation queueing, renewals, fines, receipts, and admin reporting with live status updates.
-
-### How to Run
-
-1. Configure DB in `src/main/resources/application.properties`:
-   - `spring.datasource.url`
-   - `spring.datasource.username`
-   - `spring.datasource.password`
-2. Ensure database `library_db` exists.
-3. Start the app:
-
-```powershell
-cd LibraryManagementSystem\LibraryMS
-mvn spring-boot:run
-```
-
-### Key Features
-
-- Role-based portals: Admin, Librarian, Student
-- Book catalog + inventory management
-- Borrow requests, issue/return, and undo return workflow
-- Reservation queue with automatic expiry and queue resequencing
-- Loan renewal with rule-based eligibility messages
-- Fine management (unpaid/paid/waived, adjustments, receipts)
-- Admin reports (fines, activity, issued, overdue)
-- Live updates with interaction-aware refresh pause
-- Responsive UI for mobile/tablet/desktop
+GitHub repository name remains **Library_MS**.
 
 ---
 
-## 1) Project Scope
+## Setup & Local Demo
 
-This application covers the complete borrowing lifecycle:
-- User registration and approval
-- Book catalog and inventory management
-- Borrow request workflow and issue tracking
-- Reservation queue and fulfillment
-- Returns, undo return flow, and renewal rules
-- Fine issuance, waiver/adjustment, payment status, and receipts
-- Admin reports for fines, activity, issued books, and overdue books
-- Live updates across portals for near real-time status changes
-
----
-
-## 2) Core Portals and Functionalities
-
-### Admin Portal
-- Dashboard navigation and maintenance controls
-- Registration approval/rejection workflow
-- User account management
-- Reports:
-  - Fines report (unpaid/paid/waived)
-  - Activity report (active, completed, overdue, total loans)
-  - Issued books report
-  - Overdue report
-- Live report updates
-
-### Librarian Portal
-- Book add/update/delete with inventory consistency checks
-- Borrow request review and approval/rejection
-- Active loans management and return processing
-- Undo return with business rule checks
-- Reservation queue management:
-  - View ready/all/expired reservations
-  - Fulfill and cancel actions
-  - Automatic expiration of pickup windows
-- Fine status management and receipt printing
-
-### Student Portal
-- Search books and submit borrow requests
-- Reserve unavailable books with queue tracking
-- View/cancel own reservations
-- View active and historical loans
-- Renew eligible loans with clear block reasons
-- View personal fines
-- Live updates for books, loans, fines, requests, and reservations
-
----
-
-## 3) Important Business Rules Implemented
-
-- Book deletion allowed only when not actively borrowed.
-- Deleting an eligible book also removes related requests/reservations/history entries tied to that book path.
-- Reservation queue positions are kept unique per book for active reservations.
-- Reservation status lifecycle includes `PENDING`, `READY`, `FULFILLED`, `CANCELLED`, `EXPIRED`.
-- READY reservations automatically expire if pickup window passes.
-- Pickup window capped at **4 days (96 hours maximum)**.
-- Live refresh pauses while user is interacting (focused controls/text selection) to avoid UX disruption.
-- Alerts/messages remain visible for at least 5 seconds.
-- Renewals:
-  - Allowed when loan is active and renewals remain
-  - Blocked for overdue items
-  - Unpaid fines alone do not block renewal (per current rules)
-- Undo return is locked when it would violate max active-loan constraints.
-
----
-
-## 4) Fine and Reporting Logic Highlights
-
-- Fine management supports unpaid, paid, and waived states.
-- Waived adjustments and net amounts are reflected in UI and reports.
-- Paid/waived reporting uses net-aware calculations.
-- Legacy fine data compatibility handled in report service logic.
-- Student/librarian receipt views show per-book fine context and totals.
-
----
-
-## 5) Live Update & UX Improvements
-
-- Polling interval standardized to **1 second** for dynamic pages.
-- Auto-refresh behaves like soft live updates (no full-page refresh feel).
-- Refresh safely pauses during interaction:
-  - focused input/select/button/contenteditable elements
-  - active text selection
-  - recently shown alert window
-- Global responsive styling improved for mobile/tablet/desktop.
-
----
-
-## 6) Security and Access Control
-
-- Role-based route protection (`ADMIN`, `LIBRARIAN`, `STUDENT`).
-- Session-based login/logout with Spring Security.
-- Registration + approval flow before account activation.
-- UI-friendly error handling with user-facing messages.
-- Autofill hardening on auth forms (`autocomplete` handling + client-side anti-autofill script).
-
----
-
-## 7) Data Consistency and Concurrency
-
-- Transactional service methods on critical workflows.
-- Pessimistic locking for critical record transitions.
-- Queue resequencing to maintain deterministic reservation ordering.
-- Schema migration services for safe startup adjustments (e.g., reservation index strategy, borrow-request constraint updates).
-
----
-
-## 8) Project Structure
-
-- `src/main/java/com/library/controller` - web controllers
-- `src/main/java/com/library/service` - business services
-- `src/main/java/com/library/repository` - JPA repositories
-- `src/main/java/com/library/entity` - domain entities
-- `src/main/java/com/library/security` - auth/security integration
-- `src/main/resources/templates` - Thymeleaf views
-- `src/main/resources/static/css/app.css` - shared styling
-- `src/main/resources/static/js` - frontend behavior (live updates, alerts, autofill hardening)
-- `src/main/resources/application.properties` - runtime configuration
-
----
-
-## 9) Prerequisites
-
+### Prerequisites
 - JDK 17+
 - Maven 3.9+
-- MySQL 8+
-- Database: `library_db`
+- MySQL 8 database matching your datasource settings
 
----
+### One-click (Windows)
 
-## 10) Setup and Run
+```powershell
+.\run.bat
+# or
+powershell -File .\run-local.ps1
+```
 
-1. Configure DB in `src/main/resources/application.properties`:
-   - `spring.datasource.url`
-   - `spring.datasource.username`
-   - `spring.datasource.password`
-2. Ensure schema exists (or allow JPA update strategy as configured).
-3. Start application:
+Opens `http://127.0.0.1:8081/login` in your default browser after startup begins.
+
+### Manual
 
 ```powershell
 cd LibraryManagementSystem\LibraryMS
-mvn spring-boot:run
+mvn -DskipTests spring-boot:run "-Dspring-boot.run.jvmArguments=-Dserver.address=0.0.0.0"
 ```
 
-Default port is `8081` (configurable).
+### Live cloud demo
+Use [https://libraryms.containers.snapdeploy.app](https://libraryms.containers.snapdeploy.app) — prefer login demo cards for a guided walkthrough.
+
+### Pages site
+Open [`index.html`](index.html) locally or visit the GitHub Pages URL after publishing.
 
 ---
 
-## 11) Key Configuration
+## Results & Verification
 
-- `server.port=8081`
-- `spring.jpa.hibernate.ddl-auto=update`
-- `app.fine.per-day-rate=10.0`
-- `app.reservation.pickup-window-hours=96` (4 days max)
-- `app.reservation-auto-cancel-check-ms` (scheduled expiry check frequency)
-
----
-
-## 12) API / Route Notes
-
-Primary route families:
-- Auth: `/login`, `/register`, `/logout`
-- Admin: `/admin/...`
-- Librarian: `/librarian/...`
-- Student: `/student/...`
-- Book JSON API: `/api/books` (for list/search integrations)
+| Check | Status |
+|-------|--------|
+| SnapDeploy live URL | Linked for review |
+| Local `spring-boot:run` / demo logins | Verified during screenshot capture |
+| 24 full screenshots @ 1440×900 | Present |
+| 24 thumbs @ 960×600 | Present |
+| README ↔ Pages gallery parity | Same files, captions, order |
+| `run.bat` / `run-local.ps1` | Included at repo root |
 
 ---
 
-## 13) Maintenance Notes
+## Limitations
 
-- Keep MySQL server time and app timezone aligned for due-date/expiry precision.
-- For production:
-  - disable dev conveniences (such as browser auto-open)
-  - externalize secrets and DB credentials
-  - enable HTTPS and secure cookie/session settings
-  - add backup and monitoring pipeline
+- Real persistence needs a working MySQL instance.
+- Demo rows are ephemeral by design and will not appear in database dumps.
+- Do not commit datasource passwords or encryption secrets.
+- Build output under `target/` stays out of Git (see `.gitignore`).
 
 ---
 
-## 14) Current Status
+## Screenshots
 
-The system includes multi-role operational workflows, live-updating UI behavior, reservation automation, fine/report consistency improvements, and responsive design tuning across the main interface.
+Same set as the [Pages gallery](index.html#gallery). Each figure sits under its own heading — left-aligned, slightly larger.
+
+### 1. Database ERD
+
+<p align="left"><img src="assets/screenshots/01_database_erd.png" alt="Database ERD" width="1000"></p>
+
+### 2. Login with demo accounts
+
+<p align="left"><img src="assets/screenshots/02_login_demo.png" alt="Login with demo accounts" width="1000"></p>
+
+### 3. Student dashboard
+
+<p align="left"><img src="assets/screenshots/03_student_dashboard.png" alt="Student dashboard" width="1000"></p>
+
+### 4. Student search books
+
+<p align="left"><img src="assets/screenshots/04_student_books.png" alt="Student search books" width="1000"></p>
+
+### 5. Student my loans
+
+<p align="left"><img src="assets/screenshots/05_student_my_loans.png" alt="Student my loans" width="1000"></p>
+
+### 6. Student borrow requests
+
+<p align="left"><img src="assets/screenshots/06_student_borrow_requests.png" alt="Student borrow requests" width="1000"></p>
+
+### 7. Student reservations
+
+<p align="left"><img src="assets/screenshots/07_student_reservations.png" alt="Student reservations" width="1000"></p>
+
+### 8. Student fines
+
+<p align="left"><img src="assets/screenshots/08_student_fines.png" alt="Student fines" width="1000"></p>
+
+### 9. Librarian dashboard
+
+<p align="left"><img src="assets/screenshots/09_librarian_dashboard.png" alt="Librarian dashboard" width="1000"></p>
+
+### 10. Librarian catalog
+
+<p align="left"><img src="assets/screenshots/10_librarian_books.png" alt="Librarian catalog" width="1000"></p>
+
+### 11. Librarian borrow requests
+
+<p align="left"><img src="assets/screenshots/11_librarian_borrow_requests.png" alt="Librarian borrow requests" width="1000"></p>
+
+### 12. Librarian active loans
+
+<p align="left"><img src="assets/screenshots/12_librarian_active_loans.png" alt="Librarian active loans" width="1000"></p>
+
+### 13. Librarian fines desk
+
+<p align="left"><img src="assets/screenshots/13_librarian_fines.png" alt="Librarian fines desk" width="1000"></p>
+
+### 14. Librarian reservations
+
+<p align="left"><img src="assets/screenshots/14_librarian_reservations.png" alt="Librarian reservations" width="1000"></p>
+
+### 15. Admin dashboard
+
+<p align="left"><img src="assets/screenshots/15_admin_dashboard.png" alt="Admin dashboard" width="1000"></p>
+
+### 16. Admin all users
+
+<p align="left"><img src="assets/screenshots/16_admin_users.png" alt="Admin all users" width="1000"></p>
+
+### 17. Admin pending registrations
+
+<p align="left"><img src="assets/screenshots/17_admin_pending_registrations.png" alt="Admin pending registrations" width="1000"></p>
+
+### 18. Admin fines report
+
+<p align="left"><img src="assets/screenshots/18_admin_report_fines.png" alt="Admin fines report" width="1000"></p>
+
+### 19. Admin overdue report
+
+<p align="left"><img src="assets/screenshots/19_admin_report_overdue.png" alt="Admin overdue report" width="1000"></p>
+
+### 20. Admin issued books report
+
+<p align="left"><img src="assets/screenshots/20_admin_report_issued.png" alt="Admin issued books report" width="1000"></p>
+
+### 21. DemoAccounts source
+
+<p align="left"><img src="assets/screenshots/21_demo_accounts_source.png" alt="DemoAccounts source" width="1000"></p>
+
+### 22. Mobile login
+
+<p align="left"><img src="assets/screenshots/22_mobile_login.png" alt="Mobile login" width="1000"></p>
+
+### 23. Mobile student navigation
+
+<p align="left"><img src="assets/screenshots/23_mobile_student_nav.png" alt="Mobile student navigation" width="1000"></p>
+
+### 24. Mobile student books
+
+<p align="left"><img src="assets/screenshots/24_mobile_student_books.png" alt="Mobile student books" width="1000"></p>
 
 ---
 
-## 15) Database Schema Source of Truth
+## About the Author
 
-- Canonical schema file: `docs/library_db_schema.sql`
-- This file should be treated as the baseline for new environments and handovers.
-- It has been refreshed from the current running database structure to include recent reservation/fine/report related updates.
+**Mohammad Rohaan**  
+BS Computer Science – FAST-NUCES
 
-### Regenerate schema file (when DB structure changes)
+- GitHub: [@rohaan2802](https://github.com/rohaan2802)
+- Email: [m.rohaanarshad@gmail.com](mailto:m.rohaanarshad@gmail.com)
 
-Run from project root (`LibraryMS`):
-
-```powershell
-mysqldump -h localhost -u root -p<YOUR_PASSWORD> --no-data --routines --events --triggers --skip-comments --set-gtid-purged=OFF library_db > docs/library_db_schema.sql
-```
-
-After regeneration:
-- review diff
-- run app compile/start checks
-- commit schema and code changes together
-
----
-
-## 16) Developer Handover Notes (Important)
-
-### Reservation logic
-- Active reservation states are `PENDING` and `READY`.
-- History states are `FULFILLED`, `CANCELLED`, `EXPIRED`.
-- READY pickup expiry is automatic (scheduled job), with maximum 4-day window.
-- Queue positions are resequenced with locking to avoid duplicate queue numbers for the same book.
-
-### Live updates
-- Global polling is configured for frequent updates.
-- Refresh pauses while user is interacting (focus/selection/alerts) to avoid broken UX.
-- If UI appears stale, confirm page is not in paused-interaction state.
-
-### Fine/report calculations
-- Net amounts and waived adjustments are intentionally separated.
-- ReportService contains compatibility logic for older waived records.
-- If totals look off, inspect both `amount` and `waivedAmount` data paths.
-
-### Schema migration services
-- Startup includes migration services that adjust constraints/indexes.
-- If startup fails on schema migration:
-  - inspect logs for index/foreign-key dependency conflicts
-  - apply manual SQL migration once, then restart
-- Keep code migrations and `docs/library_db_schema.sql` in sync.
-
-### Build/verification checklist before merging
-- `mvn -DskipTests compile`
-- smoke test login + each role dashboard
-- verify one end-to-end borrow/return/reservation/fine flow
-- verify admin reports load without error
-
----
-
-## 17) Recommended Future Enhancements
-
-- Add integration tests for reservation expiry and queue ordering.
-- Add migration versioning framework (Flyway/Liquibase) for explicit schema history.
-- Add environment-specific config profiles and secret management.
-- Add CI pipeline for compile + test + lint + schema consistency checks.
+If this project helps your review, a ⭐ on the repository is appreciated.

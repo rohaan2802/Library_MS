@@ -1,9 +1,13 @@
 package com.library.controller;
 
+import com.library.demo.DemoCatalog;
+import com.library.demo.DemoMode;
 import com.library.exception.BusinessRuleException;
 import com.library.messages.UserFacingMessages;
 import com.library.security.LibraryUserDetails;
 import com.library.service.RenewalService;
+import java.util.HashMap;
+import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,21 +21,39 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class StudentLoanController {
 
     private final RenewalService renewalService;
+    private final DemoCatalog demoCatalog;
 
-    public StudentLoanController(RenewalService renewalService) {
+    public StudentLoanController(RenewalService renewalService, DemoCatalog demoCatalog) {
         this.renewalService = renewalService;
+        this.demoCatalog = demoCatalog;
     }
 
-    /** Shows the student's active (unreturned) loans with renewal options. */
     @GetMapping("/student/my-loans")
-    public String myLoans(
-            @AuthenticationPrincipal LibraryUserDetails principal,
-            Model model) {
+    public String myLoans(@AuthenticationPrincipal LibraryUserDetails principal, Model model) {
+        if (DemoMode.isDemo(principal)) {
+            var activeLoans = demoCatalog.activeLoans();
+            var canRenewMap = new HashMap<String, Boolean>();
+            var renewOptionsMap = new HashMap<String, List<Integer>>();
+            var renewBlockReasonMap = new HashMap<String, String>();
+            for (var loan : activeLoans) {
+                boolean canRenew = loan.getRenewCount() < 3;
+                canRenewMap.put(loan.getRecordId(), canRenew);
+                renewOptionsMap.put(loan.getRecordId(), List.of(7, 14));
+                renewBlockReasonMap.put(
+                        loan.getRecordId(), canRenew ? null : "Demo loan reached the renewal limit.");
+            }
+            model.addAttribute("activeLoans", activeLoans);
+            model.addAttribute("canRenewMap", canRenewMap);
+            model.addAttribute("renewOptionsMap", renewOptionsMap);
+            model.addAttribute("renewBlockReasonMap", renewBlockReasonMap);
+            model.addAttribute("maxRenewals", 3);
+            return "student/my-loans";
+        }
+
         var activeLoans = renewalService.listActiveLoansForStudent(principal.getUserId());
-        // Pre-compute renew-ability per record so the template can show/hide the button
-        var canRenewMap = new java.util.HashMap<String, Boolean>();
-        var renewOptionsMap = new java.util.HashMap<String, java.util.List<Integer>>();
-        var renewBlockReasonMap = new java.util.HashMap<String, String>();
+        var canRenewMap = new HashMap<String, Boolean>();
+        var renewOptionsMap = new HashMap<String, List<Integer>>();
+        var renewBlockReasonMap = new HashMap<String, String>();
         for (var loan : activeLoans) {
             String blockReason = renewalService.renewBlockReason(loan, principal.getUserId());
             canRenewMap.put(loan.getRecordId(), blockReason == null);
@@ -46,20 +68,22 @@ public class StudentLoanController {
         return "student/my-loans";
     }
 
-    /** Renews a loan by one of the allowed day options for that book. */
     @PostMapping("/student/my-loans/{recordId}/renew")
     public String renewLoan(
             @PathVariable String recordId,
             @RequestParam(name = "durationDays", defaultValue = "14") Integer durationDays,
             @AuthenticationPrincipal LibraryUserDetails principal,
             RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/student/my-loans";
+        }
         try {
             var record = renewalService.renewLoan(recordId, principal.getUserId(), durationDays);
-            redirectAttributes.addFlashAttribute("flashSuccess",
-                    "Loan renewed! New due date: " + record.getDueDate() + ".");
+            redirectAttributes.addFlashAttribute(
+                    "flashSuccess", "Loan renewed! New due date: " + record.getDueDate() + ".");
         } catch (BusinessRuleException ex) {
-            redirectAttributes.addFlashAttribute("flashError",
-                    UserFacingMessages.orGeneric(ex.getMessage()));
+            redirectAttributes.addFlashAttribute(
+                    "flashError", UserFacingMessages.orGeneric(ex.getMessage()));
         }
         return "redirect:/student/my-loans";
     }

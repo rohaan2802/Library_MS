@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.library.demo.DemoMode;
 import com.library.exception.BusinessRuleException;
 import com.library.messages.UserFacingMessages;
 import com.library.security.LibraryUserDetails;
@@ -33,7 +34,12 @@ public class AdminDashboardController {
     }
 
     @PostMapping("/maintenance/backup")
-    public String runBackupAndCleanup(RedirectAttributes redirectAttributes) {
+    public String runBackupAndCleanup(
+            @AuthenticationPrincipal LibraryUserDetails principal,
+            RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/admin/dashboard";
+        }
         try {
             AdminMaintenanceService.MaintenanceResult result = adminMaintenanceService.backupAndCleanup();
             redirectAttributes.addFlashAttribute(
@@ -48,7 +54,12 @@ public class AdminDashboardController {
     }
 
     @PostMapping("/maintenance/restore")
-    public String restoreFromBackup(RedirectAttributes redirectAttributes) {
+    public String restoreFromBackup(
+            @AuthenticationPrincipal LibraryUserDetails principal,
+            RedirectAttributes redirectAttributes) {
+        if (DemoMode.blockWrite(principal, redirectAttributes)) {
+            return "redirect:/admin/dashboard";
+        }
         try {
             adminMaintenanceService.restoreFromLatestBackup();
             redirectAttributes.addFlashAttribute(
