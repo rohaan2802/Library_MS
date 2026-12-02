@@ -217,9 +217,11 @@ th{background:var(--surface-2);font-weight:800}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 
-.to-top{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translateY(10px);width:52px;height:52px;border-radius:14px;border:2px solid var(--border);background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+.to-top{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translateY(10px);width:54px;height:54px;border-radius:14px;border:2px solid var(--border);background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
-.to-top svg{width:26px;height:26px}
+.to-top svg{width:28px;height:28px;display:block}
+:root:not([data-theme="dark"]) .to-top{color:#fff;border-color:#0a3a63}
+[data-theme="dark"] .to-top{color:#0b1220;border-color:#7dd3fc}
 footer{border-top:2px solid var(--border);padding:34px 0;color:var(--muted);font-size:.95rem;font-weight:600}
 footer a{font-weight:700}
 .hide{display:none!important}
