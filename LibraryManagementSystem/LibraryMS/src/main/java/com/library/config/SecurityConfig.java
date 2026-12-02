@@ -40,6 +40,8 @@ public class SecurityConfig {
                                                 "/favicon.ico",
                                                 "/favicon.png",
                                                 "/apple-touch-icon.png",
+                                                "/health",
+                                                "/healthz",
                                                 "/",
                                                 "/login",
                                                 "/register",

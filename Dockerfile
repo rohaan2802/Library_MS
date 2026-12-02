@@ -6,9 +6,8 @@ RUN mvn -q -DskipTests package
 
 FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
-# Cache-buster: changing CACHEBUST invalidates subsequent layers on hosts that
-# reuse Docker build cache across redeploys.
-ARG CACHEBUST=metaspace-fix-v2
+# Bump CACHEBUST so SnapDeploy does not reuse a stale runtime layer.
+ARG CACHEBUST=snapdeploy-health-v4
 RUN echo "cachebust:${CACHEBUST}" > /tmp/cachebust \
     && rm -f /tmp/cachebust \
     && groupadd --system app && useradd --system --gid app --home-dir /app --shell /usr/sbin/nologin app \
@@ -16,13 +15,13 @@ RUN echo "cachebust:${CACHEBUST}" > /tmp/cachebust \
     && chown -R app:app /app
 COPY --from=build /app/target/*.jar /app/app.jar
 COPY docker-entrypoint.sh /app/docker-entrypoint.sh
-# Seed existing profile photos from the local lab (DB paths like /uploads/profiles/3.jpg)
 COPY LibraryManagementSystem/LibraryMS/seed-uploads/ /app/uploads/profile-pictures/
 RUN chmod +x /app/docker-entrypoint.sh && chown -R app:app /app
+# SnapDeploy injects PORT; keep 8080 as the documented Spring Boot default.
 ENV APP_BROWSER_OPEN_ON_START=false \
     SPRING_PROFILES_ACTIVE=cloud \
+    PORT=8080 \
     SERVER_PORT=8080
 USER app
 EXPOSE 8080
-# JVM flags passed directly on command line to override any cached JAVA_TOOL_OPTIONS env var
 ENTRYPOINT ["/app/docker-entrypoint.sh"]

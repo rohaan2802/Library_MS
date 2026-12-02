@@ -6,21 +6,20 @@ RUN mvn -q -DskipTests package
 
 FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
-# Cache-buster: changing CACHEBUST invalidates subsequent layers on hosts that
-# reuse Docker build cache across redeploys.
-ARG CACHEBUST=metaspace-fix-v2
+ARG CACHEBUST=snapdeploy-health-v4
 RUN echo "cachebust:${CACHEBUST}" > /tmp/cachebust \
     && rm -f /tmp/cachebust \
     && groupadd --system app && useradd --system --gid app --home-dir /app --shell /usr/sbin/nologin app \
     && mkdir -p /app/uploads/profile-pictures /app/backup \
     && chown -R app:app /app
 COPY --from=build /app/target/*.jar /app/app.jar
-# Seed existing profile photos from the local lab (DB paths like /uploads/profiles/3.jpg)
 COPY seed-uploads/ /app/uploads/profile-pictures/
 RUN chown -R app:app /app/uploads
 ENV APP_BROWSER_OPEN_ON_START=false \
-    SPRING_PROFILES_ACTIVE=cloud
+    SPRING_PROFILES_ACTIVE=cloud \
+    PORT=8080 \
+    SERVER_PORT=8080 \
+    JAVA_TOOL_OPTIONS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=60.0 -XX:+UseSerialGC -Xss512k -XX:ReservedCodeCacheSize=48m -XX:MaxMetaspaceSize=192m -Djava.awt.headless=true"
 USER app
 EXPOSE 8080
-# JVM flags passed directly on command line to override any cached JAVA_TOOL_OPTIONS env var
-ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=50.0", "-XX:+UseSerialGC", "-Xss256k", "-XX:MaxMetaspaceSize=256m", "-XX:CompressedClassSpaceSize=96m", "-XX:+ExitOnOutOfMemoryError", "-Djava.awt.headless=true", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=60.0", "-XX:+UseSerialGC", "-Xss512k", "-XX:ReservedCodeCacheSize=48m", "-XX:MaxMetaspaceSize=192m", "-Djava.awt.headless=true", "-jar", "/app/app.jar"]

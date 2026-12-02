@@ -58,10 +58,16 @@ public class BorrowRequestSchemaMigrationService {
             }
 
             log.info("Updating borrow request duration constraint to allow 7, 14, 21, and 28 days.");
+            // MariaDB uses DROP CONSTRAINT; MySQL 8.0.16+ uses DROP CHECK.
+            try {
+                jdbcTemplate.execute(
+                        "alter table borrow_requests drop constraint " + CONSTRAINT_NAME);
+            } catch (DataAccessException dropConstraintFailed) {
+                jdbcTemplate.execute("alter table borrow_requests drop check " + CONSTRAINT_NAME);
+            }
             jdbcTemplate.execute(
                     """
                     alter table borrow_requests
-                        drop check chk_borrow_requests_duration,
                         add constraint chk_borrow_requests_duration
                         check (requested_duration_days in (7, 14, 21, 28))
                     """);
