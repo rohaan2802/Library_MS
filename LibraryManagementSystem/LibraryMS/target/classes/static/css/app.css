@@ -2202,9 +2202,10 @@ button, .btn, input, select, textarea { max-width: 100%; }
   outline: none;
 }
 #backToTop svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   display: block;
+  stroke: currentColor;
 }
 @media (max-width: 768px) {
   #backToTop {

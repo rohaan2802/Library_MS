@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
     <title th:text="${title}">Library</title>
     <link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml"/>
-    <link rel="apple-touch-icon" th:href="@{/favicon.svg}"/>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png" sizes="32x32"/>
+    <link rel="shortcut icon" th:href="@{/favicon.ico}"/>
+    <link rel="apple-touch-icon" th:href="@{/apple-touch-icon.png}" sizes="180x180"/>
+    <meta name="theme-color" content="#0f1419"/>
     <meta name="live-poll-ms" th:content="${@environment.getProperty('app.live.poll-ms', '8000')}"/>
     <link rel="stylesheet" th:href="@{/css/app.css}"/>
     <script th:src="@{/js/live-updates.js}" defer></script>
@@ -44,11 +47,6 @@
                 </form>
             </th:block>
         </nav>
-    </div>
-    <div th:if="${demoMode}" class="demo-banner" role="status">
-        <div class="container demo-banner-inner">
-            Demo mode — sample entries only (not saved to MySQL). Real accounts never see this data.
-        </div>
     </div>
 </header>
 

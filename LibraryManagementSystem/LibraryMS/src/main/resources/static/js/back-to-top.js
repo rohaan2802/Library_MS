@@ -8,10 +8,9 @@
   btn.title = 'Back to top';
   btn.innerHTML =
     '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<path d="M12 5l-7 8h4.5v6h5v-6H19l-7-8z" fill="currentColor"/>' +
+    '<path d="M6 14l6-6 6 6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M12 8v11" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>' +
     '</svg>';
-  // Keep button pinned to the visual viewport so wide tables cannot
-  // push it to the far bottom-right and create empty vertical scroll.
   btn.style.position = 'fixed';
   btn.style.right = 'max(1rem, env(safe-area-inset-right, 0px))';
   btn.style.bottom = 'max(1rem, env(safe-area-inset-bottom, 0px))';
@@ -19,9 +18,11 @@
   btn.style.top = 'auto';
   document.body.appendChild(btn);
 
+  var SHOW_AFTER = 320; // appear after enough scroll, like typical sites/apps
+
   var toggle = function () {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
-    btn.classList.toggle('visible', y > 280);
+    btn.classList.toggle('visible', y > SHOW_AFTER);
   };
 
   window.addEventListener('scroll', toggle, { passive: true });
